@@ -1,0 +1,12 @@
+---
+description: App Store / Mac App Store submission, App Review rejections, sandbox, entitlements, Info.plist purpose strings, privacy manifest, signing and metadata. Use when the user prepares a release or gets a rejection.
+globs: ["**/*.entitlements", "**/Info.plist", "**/PrivacyInfo.xcprivacy", "**/*.xcodeproj/project.pbxproj"]
+alwaysApply: false
+---
+
+Follow the App Store Review Kit in `.cursor/skills/appstore-review/SKILL.md` (read it first; open files in its `references/` folder only when needed).
+
+- Before advising, run: `python3 .cursor/skills/appstore-review/scripts/preflight.py <path>` where <path> is the .app, .xcarchive, .ipa or the project folder. Add `--lang zh` for Chinese output, `--metadata` / `--screenshots` for store listing checks.
+- Fix FAIL items first, then discuss WARN items with the user.
+- Every rule must link to Apple documentation (see `references/sources.md`). Mark unverified claims "needs verification / 需核实".
+- Draft Resolution Center replies from `references/reply-templates.md`; never send them for the user.

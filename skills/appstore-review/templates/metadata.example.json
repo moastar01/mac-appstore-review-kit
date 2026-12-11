@@ -1,0 +1,27 @@
+{
+  "_comment": "Fill from App Store Connect, then: python3 scripts/preflight.py --metadata metadata.json. firstVersion=true skips the What's New check. chinaMainland=true enables China-specific hints (defaults to true if zh-Hans exists).",
+  "privacyPolicyUrl": "https://example.com/privacy",
+  "supportUrl": "https://example.com/support",
+  "marketingUrl": "https://example.com",
+  "copyright": "2026 Example",
+  "firstVersion": false,
+  "chinaMainland": true,
+  "locales": {
+    "en-US": {
+      "name": "Example Shelf",
+      "subtitle": "Keep files at hand",
+      "promotionalText": "",
+      "keywords": "files,shelf,drag,drop,productivity",
+      "description": "Plain text description.",
+      "whatsNew": "Specific changes in this version."
+    },
+    "zh-Hans": {
+      "name": "示例收纳架",
+      "subtitle": "常用文件随手放",
+      "promotionalText": "",
+      "keywords": "文件,拖拽,收纳,效率",
+      "description": "纯文本描述。",
+      "whatsNew": "本版本的具体改动。"
+    }
+  }
+}
