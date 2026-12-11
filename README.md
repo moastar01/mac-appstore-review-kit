@@ -1,5 +1,8 @@
 # App Store Review Kit (macOS first)
 
+<p align="center"><img src="assets/demo.gif" alt="Terminal recording: preflight.py flags a sample Mac app with red FAIL lines and fixes, then explain.py reads a rejection letter, names the guideline, says what to do next and drafts the reply" width="900"></p>
+<p align="center"><sub>Real output of the scripts in this repo on synthetic samples, about 16 seconds. GIF not playing? <a href="assets/demo.mp4">Watch the MP4</a>. Re-record with <code>assets/demo/record.sh</code>.</sub></p>
+
 **What it is:** a skill for Claude Code, Codex and Cursor, plus two small scripts, that checks your Mac or iOS app the way App Review will, before you submit.
 **What it does for you:** finds what gets apps rejected (sandbox, entitlements, signing, privacy, metadata), explains any rejection email in plain words, and writes the reply for you in English and Chinese.
 **Install in one line:** `git clone https://github.com/OWNER/appstore-review-skill && appstore-review-skill/install.sh all`, then tell your AI tool *"check my app before I submit it"*.
@@ -48,6 +51,7 @@ You can also run the scripts yourself:
 S=skills/appstore-review/scripts
 python3 $S/preflight.py ~/Library/Developer/Xcode/Archives/2026-12-11/MyApp.xcarchive
 python3 $S/preflight.py path/to/MyAppProject
+python3 $S/preflight.py MyApp.app --top 5   # only the 5 worst findings
 python3 $S/preflight.py --metadata metadata.json --screenshots shots/
 pbpaste | python3 $S/explain.py -          # explain the rejection text on your clipboard
 python3 $S/explain.py --rule 2.4.5         # what does a guideline mean?
@@ -162,7 +166,7 @@ Commit and push. Each push gets a report in the job summary and fails if there i
 ## Tests and evaluation
 
 ```bash
-python3 -m unittest            # 28 tests
+python3 -m unittest            # 34 tests
 python3 tests/run_eval.py      # scores the whole kit
 ```
 
@@ -196,12 +200,15 @@ skills/appstore-review/
   references/         macOS, privacy, metadata & screenshots, workflow, rejections, replies, China mainland, sources
   templates/          review notes, checklist, metadata.json, PrivacyInfo.xcprivacy, entitlements, GitHub Actions
 integrations/         Cursor rule, Codex AGENTS.md snippet
+assets/               animation (GIF/MP4, EN + 中文), GitHub cover image; assets/demo/ re-records them
 tests/                unit tests, evaluation suite, synthetic fixtures, link checker
 cases/                anonymized real-world cases (contributions welcome)
 docs/comparison.md    competitor notes with sources
 ```
 
 ## Contributing
+
+**Maintainers:** to show the cover image when the repo is shared, open the repository on GitHub → *Settings* → *General* → *Social preview* → *Edit* → *Upload an image…* and pick `assets/social-preview.png` (1280×640).
 
 Rule changes need an Apple link. Real rejection stories go in [cases/](cases/README.md). See [CONTRIBUTING.md](CONTRIBUTING.md).
 

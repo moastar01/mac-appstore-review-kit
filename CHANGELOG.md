@@ -1,10 +1,16 @@
 # Changelog
 
+## 0.2.1 — 2026-12-11
+- **README animation** (English + Chinese GIF, MP4 fallback) in `assets/`, recorded from the real scripts with [vhs](https://github.com/charmbracelet/vhs); `assets/demo/record.sh` re-records both. GitHub cover image `assets/social-preview.png` (1280×640), drawn from `rules.json` by `assets/demo/make_social_preview.py`.
+- `preflight.py --top N`: show only the N worst findings; the summary and exit code still count everything.
+- Scripts now find `data/rules.json` when they are started through a symlink.
+- 34 tests (6 new for `--top` and the assets).
+
 ## 0.2.0 — 2026-12-11
 Second round, focused on "useful without being an expert".
 - **Rule library** `data/rules.json`: 181 structured rules (105 guideline numbers + upload/App Store Connect issues), bilingual, each with meaning, rejection signs, how to check, how to fix, where to fix (`fix_in`) and an Apple link (numeric anchors verified against the guidelines page).
 - **explain.py**: paste a rejection (file, `-` for stdin, or `--text`) and get the type (binary / metadata / information needed / upload), matched rules with confidence, fix steps, and English + Chinese Resolution Center drafts. Also `--rule` and `--search` (Chinese works).
-- **Evaluation**: `tests/run_eval.py` scores preflight scenarios, rejection matching on a tuning set and a held-out set, rule integrity and robustness. `python3 -m unittest` runs everything (28 tests).
+- **Evaluation**: `tests/run_eval.py` scores preflight scenarios, rejection matching on a tuning set and a held-out set, rule integrity and robustness. `python3 -m unittest` runs everything (28 tests at the time; 34 in 0.2.1).
 - **Robustness**: preflight.py never crashes on odd input (wrong plist types, damaged executables, non-zip .ipa, broken JSON, wrong privacy-manifest structure); friendly messages; exit codes 0/1/2/3 documented in `--help` with examples. JSON findings now include related rule ids.
 - **CI**: GitHub Actions template for app repos (`./install.sh ci <repo>`) and a test workflow for this repo.
 - **Installer**: `./install.sh all`; cursor target accepts a repo path.

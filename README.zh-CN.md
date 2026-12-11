@@ -1,5 +1,8 @@
 # App Store 上架审核工具包（Mac 优先）
 
+<p align="center"><img src="assets/demo.zh-CN.gif" alt="终端录屏：preflight.py 把示例 Mac App 的问题用红色 FAIL 列出并给出修改建议；explain.py 读懂一封被拒信，指出对应条款、下一步该做什么，并写好回复草稿" width="900"></p>
+<p align="center"><sub>全部是本仓库脚本在示例数据上的真实输出，约 17 秒。GIF 不动？<a href="assets/demo.zh-CN.mp4">看 MP4 版</a>。想重录：<code>assets/demo/record.sh</code>。</sub></p>
+
 **这是什么：** 一个给 Claude Code、Codex、Cursor 用的 Skill，外加两个小脚本，在你提交之前，按 App Review 的标准把 Mac / iOS App 先查一遍。
 **能帮你什么：** 找出最容易被拒的问题（沙盒、权限、签名、隐私、商店文案），把看不懂的被拒邮件翻成大白话，再替你写好中英文回复。
 **一行安装：** `git clone https://github.com/OWNER/appstore-review-skill && appstore-review-skill/install.sh all`，然后对 AI 说一句「帮我检查这个 App 能不能过审」。
@@ -48,6 +51,7 @@ AI 会自己找到最新的归档包、跑检查、在项目里改能改的地�
 S=skills/appstore-review/scripts
 python3 $S/preflight.py ~/Library/Developer/Xcode/Archives/2026-12-11/MyApp.xcarchive --lang zh
 python3 $S/preflight.py 你的工程目录 --lang zh
+python3 $S/preflight.py MyApp.app --top 5 --lang zh   # 只看最严重的 5 条
 python3 $S/preflight.py --metadata metadata.json --screenshots 截图目录 --lang zh
 pbpaste | python3 $S/explain.py - --lang zh     # 解读剪贴板里的被拒内容
 python3 $S/explain.py --rule 2.4.5 --lang zh    # 查某一条审核指南是什么意思
@@ -162,7 +166,7 @@ Hello App Review Team,
 ## 测试与评测
 
 ```bash
-python3 -m unittest            # 28 个测试
+python3 -m unittest            # 34 个测试
 python3 tests/run_eval.py      # 给整个工具包打分
 ```
 
@@ -196,12 +200,15 @@ skills/appstore-review/
   references/         Mac、隐私、文案与截图、上架流程、被拒处理、回复模板、中国大陆、来源
   templates/          审核备注、检查清单、metadata.json、PrivacyInfo.xcprivacy、entitlements、GitHub Actions
 integrations/         Cursor 规则、Codex 的 AGENTS.md 片段
+assets/               演示动画（GIF/MP4，中英文）、GitHub 封面图；assets/demo/ 可一键重录
 tests/                单元测试、评测、合成测试数据、链接检查
 cases/                匿名真实案例（欢迎投稿）
 docs/comparison.md    竞品对比与来源
 ```
 
 ## 参与贡献
+
+**维护者提示：** 想让仓库被分享时显示封面图，请在 GitHub 打开仓库 →「Settings」→「General」→「Social preview」→「Edit」→「Upload an image…」，选择 `assets/social-preview.png`（1280×640）。
 
 改规则要附 Apple 链接。真实被拒经历欢迎放到 [cases/](cases/README.md)。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 

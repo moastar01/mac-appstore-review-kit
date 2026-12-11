@@ -1,0 +1,6 @@
+Guideline 2.4.5(vii) - Performance
+
+Your app includes an update mechanism that bypasses the Mac App Store. We found the Sparkle framework and a "Check for Updates" menu item.
+
+Next Steps
+Remove the update mechanism. Apps on the Mac App Store must use the Mac App Store to distribute updates.

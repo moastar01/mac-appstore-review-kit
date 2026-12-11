@@ -18,8 +18,8 @@ import os
 import re
 import sys
 
-VERSION = "0.2.0"
-HERE = os.path.dirname(os.path.abspath(__file__))
+VERSION = "0.2.1"
+HERE = os.path.dirname(os.path.realpath(__file__))
 RULES_PATH = os.path.join(HERE, "..", "data", "rules.json")
 GL = "https://developer.apple.com/app-store/review/guidelines/"
 REPLY_HELP = "https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/reply-to-app-review-messages"

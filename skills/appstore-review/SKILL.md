@@ -4,7 +4,7 @@ description: Get a Mac App Store or iOS App Store submission right the first tim
 license: MIT
 metadata:
   author: moastar (https://moastar.com, @moastar01)
-  version: 0.2.0
+  version: 0.2.1
   rules_checked: "App Review Guidelines last updated 2026-10-16; docs checked 2026-12-11"
 ---
 

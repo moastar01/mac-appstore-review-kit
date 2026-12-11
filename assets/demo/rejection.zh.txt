@@ -1,0 +1,6 @@
+准则 2.4.5(vii) - 性能
+
+你的 App 包含绕过 Mac App Store 的更新机制。我们发现了 Sparkle 框架和“检查更新”菜单项。
+
+后续步骤
+请移除该更新机制。Mac App Store 上的 App 必须通过 Mac App Store 分发更新。
