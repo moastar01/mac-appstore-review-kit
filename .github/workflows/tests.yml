@@ -1,0 +1,42 @@
+# Tests for this repository: unit tests + the evaluation suite, on Linux and macOS.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest -v
+      - name: Evaluation
+        run: python tests/run_eval.py
+      - name: Installer smoke test
+        run: |
+          export HOME="$RUNNER_TEMP/home" && mkdir -p "$HOME"
+          ./install.sh claude
+          test -f "$HOME/.claude/skills/appstore-review/SKILL.md"
+          test -f "$HOME/.claude/skills/appstore-review/data/rules.json"
+
+  links:
+    # Apple pages move. Run on demand instead of on every push.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/check_links.py

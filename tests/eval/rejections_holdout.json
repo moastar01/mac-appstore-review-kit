@@ -1,0 +1,101 @@
+{
+ "note": "Held-out synthetic messages written AFTER the matcher was tuned on rejections.json, to estimate accuracy on unseen wording. NOT real cases.",
+ "samples": [
+  {
+   "id": "h-bug-button",
+   "expect_type": "binary",
+   "expect": [
+    "2.1(a)"
+   ],
+   "text": "Guideline 2.1 - Performance - App Completeness\n\nWhen we clicked the \"Export\" button nothing happened and the app became unresponsive. Please review the details below and resolve the bug.\n\nReview environment: Mac mini (M2), macOS 26.1"
+  },
+  {
+   "id": "h-login-2fa",
+   "expect_type": "binary",
+   "expect": [
+    "2.1(a)-demo"
+   ],
+   "text": "Guideline 2.1 - Performance - App Completeness\n\nWe cannot complete the review because the login credentials you provided require a verification code sent by SMS. Please provide a demo account that does not require two-factor authentication."
+  },
+  {
+   "id": "h-files-all",
+   "expect_type": "binary",
+   "expect": [
+    "2.4.5(i)"
+   ],
+   "text": "Guideline 2.4.5(i) - Performance\n\nThe app requests the com.apple.security.files.all entitlement, which is not appropriate for the functionality the app provides. Use the user-selected file access entitlement instead."
+  },
+  {
+   "id": "h-helper-quit",
+   "expect_type": "binary",
+   "expect": [
+    "2.4.5(iii)"
+   ],
+   "text": "Guideline 2.4.5(iii) - Performance\n\nAfter quitting the app, a background helper process continues to run without the user's consent."
+  },
+  {
+   "id": "h-subscription-period",
+   "expect_type": "binary",
+   "expect": [
+    "3.1.2(a)"
+   ],
+   "text": "Guideline 3.1.2 - Business - Payments - Subscriptions\n\nYour app offers an auto-renewable subscription with a period of 3 days. Auto-renewable subscriptions must provide ongoing value and last at least seven days."
+  },
+  {
+   "id": "h-delete",
+   "expect_type": "binary",
+   "expect": [
+    "5.1.1(v)"
+   ],
+   "text": "Guideline 5.1.1(v) - Legal - Privacy - Data Collection and Storage\n\nUsers can create an account in the app, but there is no way to delete their account from within the app. Deactivating the account is not sufficient."
+  },
+  {
+   "id": "h-forced-login",
+   "expect_type": "binary",
+   "expect": [
+    "5.1.1(v)"
+   ],
+   "text": "Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage\n\nYour app requires users to register before they can access features that are not account-based, such as viewing the converter tools."
+  },
+  {
+   "id": "h-copycat-name",
+   "expect_type": "binary|metadata",
+   "expect": [
+    "4.1(c)"
+   ],
+   "text": "Guideline 4.1 - Design - Copycats\n\nYour app name includes the name of a well-known third-party product (\"for WhatsApp\") without approval from the developer."
+  },
+  {
+   "id": "h-wrapper-zh",
+   "expect_type": "binary",
+   "expect": [
+    "4.2"
+   ],
+   "text": "准则 4.2 - 设计 - 最低功能要求：你的 App 只是把网站打包成 App，没有提供足够的原生功能。"
+  },
+  {
+   "id": "h-push",
+   "expect_type": "binary",
+   "expect": [
+    "4.5.4"
+   ],
+   "text": "Guideline 4.5.4 - Design - Apple Sites and Services\n\nYour app sends promotional push notifications without obtaining the user's explicit consent to receive marketing messages."
+  },
+  {
+   "id": "h-review-prompt",
+   "expect_type": "binary",
+   "expect": [
+    "5.6.1"
+   ],
+   "text": "Guideline 5.6.1 - Legal - Developer Code of Conduct - App Store Reviews\n\nYour app uses a custom review prompt instead of the provided API to ask users to rate the app."
+  },
+  {
+   "id": "h-no-number-sparkle",
+   "expect_type": "unknown",
+   "expect": [
+    "2.4.5(vii)"
+   ],
+   "text": "We found the Sparkle updater framework inside your Mac app bundle. Apps distributed on the Mac App Store must not include their own update mechanism."
+  }
+ ]
+}

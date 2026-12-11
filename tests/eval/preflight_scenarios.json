@@ -1,0 +1,139 @@
+{
+ "note": "Expected preflight.py findings for the synthetic fixtures built by tests/make_fixtures.py.",
+ "scenarios": [
+  {
+   "id": "good-mac-app",
+   "args": [
+    "GoodMac.app"
+   ],
+   "max_fail": 0,
+   "max_warn": 0,
+   "exit": 0
+  },
+  {
+   "id": "bad-mac-app",
+   "args": [
+    "BadMac.app"
+   ],
+   "expect": [
+    "sandbox_off",
+    "nested_sandbox",
+    "sparkle",
+    "cert_kind",
+    "pm_bad_reason",
+    "pm_bad_cat",
+    "pm_no_reasons",
+    "root",
+    "adhoc",
+    "unsigned",
+    "get_task_allow",
+    "usage_empty",
+    "usage_missing_ent",
+    "unresolved_var",
+    "short_version_bad",
+    "build_version_bad",
+    "profile",
+    "temp_exception",
+    "risky_ent",
+    "pm_undeclared",
+    "arch",
+    "no_icon"
+   ],
+   "min_fail": 15,
+   "exit": 1
+  },
+  {
+   "id": "bad-ios-ipa",
+   "args": [
+    "BadPhone.ipa"
+   ],
+   "expect": [
+    "sdk_old",
+    "get_task_allow",
+    "profile",
+    "pm_missing",
+    "usage_empty"
+   ],
+   "min_fail": 5,
+   "exit": 1
+  },
+  {
+   "id": "bad-project",
+   "args": [
+    "BadProject"
+   ],
+   "expect": [
+    "sparkle",
+    "license_key",
+    "placeholder",
+    "hidden",
+    "other_platform"
+   ],
+   "min_fail": 3,
+   "exit": 1
+  },
+  {
+   "id": "good-project",
+   "args": [
+    "GoodProject"
+   ],
+   "max_fail": 0,
+   "max_warn": 0,
+   "exit": 0
+  },
+  {
+   "id": "bad-metadata-shots",
+   "args": [
+    "--metadata",
+    "metadata.bad.json",
+    "--screenshots",
+    "shots.bad"
+   ],
+   "expect": [
+    "meta_len",
+    "meta_price",
+    "meta_platform",
+    "meta_url",
+    "shot_size",
+    "shot_alpha"
+   ],
+   "min_fail": 5,
+   "exit": 1
+  },
+  {
+   "id": "good-metadata-shots",
+   "args": [
+    "--metadata",
+    "metadata.good.json",
+    "--screenshots",
+    "shots.good"
+   ],
+   "max_fail": 0,
+   "max_warn": 0,
+   "exit": 0
+  },
+  {
+   "id": "ios-plist",
+   "args": [
+    "ios-Info.plist"
+   ],
+   "expect": [
+    "short_version_bad",
+    "usage_short"
+   ],
+   "exit": 1,
+   "min_fail": 1
+  },
+  {
+   "id": "broken-entitlements",
+   "args": [
+    "broken.entitlements"
+   ],
+   "expect": [
+    "parse_error"
+   ],
+   "min_fail": 1,
+   "exit": 1
+  }
+ ]
+}

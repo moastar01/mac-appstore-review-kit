@@ -6,9 +6,9 @@ Checked on **2026-12-11** by reading each repository's README and file tree on G
 
 | Project | Stars | What it is | Platforms | Own executable check | License |
 |---|---|---|---|---|---|
-| [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) | ~11.7k | Large playbook + pre-submission guard hook, installers for many AI tools | iOS + Google Play (macOS notarization covered in docs) | Bash guard that scans iOS/Android **projects** | OpenRoots ORA 2.3 (not MIT) |
-| [RevylAI/greenlight](https://github.com/RevylAI/greenlight) | ~2.5k | Go CLI scanner (code, privacy manifests, IPA, ASC metadata); optional cloud "verify" tier needs an account | iOS + Google Play | Go binary | MIT |
-| [truongduy2611/app-store-preflight-skills](https://github.com/truongduy2611/app-store-preflight-skills) | ~1.4k | Markdown skill: full guideline index + 10 app-type checklists (one for macOS), uses the asc CLI for metadata | iOS / macOS | — | MIT |
+| [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) | ~11.7k | Large playbook: 127 rejection patterns (116 with code-scan detection recipes in JSON), guideline map for sections 1-5, citation checker, pre-submission guard hook, installers for many AI tools | iOS + Google Play (macOS notarization covered in docs) | Bash guard that scans iOS/Android **projects** | OpenRoots ORA 2.3 (not MIT) |
+| [RevylAI/greenlight](https://github.com/RevylAI/greenlight) | ~2.5k | Go CLI scanner: 24 code-scan rules (~60 patterns), privacy manifests, IPA, ASC metadata; optional cloud "verify" tier needs an account | iOS + Google Play | Go binary | MIT |
+| [truongduy2611/app-store-preflight-skills](https://github.com/truongduy2611/app-store-preflight-skills) | ~1.4k | Markdown skill: index of 100+ guidelines (synced with the 2026-10-16 revision) + 10 app-type checklists (one for macOS), uses the asc CLI for metadata | iOS / macOS | — | MIT |
 | [rorkai/app-store-connect-cli-skills](https://github.com/rorkai/app-store-connect-cli-skills) | ~1.2k | Skills that drive the asc CLI (builds, TestFlight, metadata, signing, notarization) | Apple | via asc CLI | MIT |
 | [safaiyeh/app-store-review-skill](https://github.com/safaiyeh/app-store-review-skill) | ~0.5k | Skill that walks code through every guideline section | Apple (Swift, RN, Expo) | — | MIT |
 | [devsemih/appstore-review-skill](https://github.com/devsemih/appstore-review-skill) | ~0.1k | Claude Code plugin; audit + rejection command that drafts a Resolution Center reply; evals | iOS + Android | shell inspector for iOS builds | MIT |
@@ -27,12 +27,15 @@ Checked on **2026-12-11** by reading each repository's README and file tree on G
 | Metadata lint counts characters | Keywords counted in **UTF-8 bytes** (Chinese = 3 bytes), plus names, subtitles, URLs, price words, other platforms; screenshot size/alpha/count for Mac |
 | Reply help is English-only where it exists | Reply, clarification, information, entitlement-justification and appeal templates in **English and Chinese**, aligned with Apple's own reply/appeal guidance |
 | China mainland covered in one Chinese release skill, or not at all | references/china-mainland.md from Apple's pages: individual vs organization (seller name, no DBA), ICP filing match, game approval number and other permits, DSA trader status, banking/tax links |
+| Rule sets are prose or code-scan patterns | `data/rules.json`: 181 rules over 105 guideline numbers plus upload/App Store Connect issues, each with meaning, rejection signs, how to check, how to fix, where to fix (`fix_in`), Apple link, EN + 中文; used by both scripts |
+| Pasting a rejection mostly relies on the AI's memory | `explain.py` maps the text to rules (explicit guideline numbers first, then wording), tells you whether a new build is needed, and drafts EN + 中文 replies; measured by an evaluation suite with a held-out set |
 | Rules sometimes lack sources | Every rule links to an Apple page; references/sources.md lists them with the check date; unverified points are labelled "needs verification" |
 
 ## What others do better (honest list)
 - **mjmirza/app-store-compliance**: much larger pattern database, Google Play, hooks for many tools, a website.
 - **greenlight**: fast compiled scanner, metadata pulled from App Store Connect, runtime verification of flows on devices.
-- **devsemih**: evals with graders for measuring recall/false positives.
+- **devsemih**: evals with graders for measuring recall/false positives (we added our own suite in 0.2.0, but theirs grades AI answers, ours grades the scripts).
+- **mjmirza**: a citation checker and a rule pack that warns when it is stale; much more coverage of non-Apple regulation (EU AI Act, US state laws).
 - **dabodamjan**: fetches the current guidelines at the start of every audit.
 - **rorkai**: automates the App Store Connect side end to end.
 

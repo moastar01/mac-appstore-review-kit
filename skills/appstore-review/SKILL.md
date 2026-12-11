@@ -1,79 +1,89 @@
 ---
 name: appstore-review
-description: Get a Mac App Store or iOS App Store submission right the first time. Use when the user is preparing to submit or update an app on the App Store, asks "will this pass review?", hits an App Review rejection or Resolution Center message, needs to reply or appeal, or works on App Sandbox, entitlements, Info.plist purpose strings, PrivacyInfo.xcprivacy / required-reason APIs, signing, provisioning, notarization vs Mac App Store, metadata, screenshots, export compliance, or China mainland (ICP filing, game approval number) requirements. macOS first, iOS covered. Includes a zero-dependency checker script for .app, .xcarchive, .ipa, Xcode projects, metadata and screenshots, plus bilingual (English / 简体中文) reply templates.
+description: Get a Mac App Store or iOS App Store submission right the first time, and recover fast from a rejection. Use when the user is about to submit or update an app, asks "will this pass review?", pastes an App Review / Resolution Center message or a "Guideline x.y" rejection, needs a reply or appeal, or works on App Sandbox, entitlements, helpers/login items, Info.plist purpose strings, PrivacyInfo.xcprivacy / required-reason APIs, signing, provisioning, Developer ID vs Mac App Store, metadata, screenshots, export compliance, or China mainland (ICP filing, game approval number). macOS first, iOS covered. Ships a zero-dependency checker (preflight.py) for .app/.xcarchive/.ipa/projects/metadata/screenshots, a rejection explainer (explain.py) that drafts English + 中文 replies, and a 181-rule library linked to Apple's guidelines.
 license: MIT
 metadata:
   author: moastar (https://moastar.com, @moastar01)
-  version: 0.1.0
+  version: 0.2.0
   rules_checked: "App Review Guidelines last updated 2026-10-16; docs checked 2026-12-11"
 ---
 
 # App Store Review Kit (macOS first)
 
-Help the user ship an Apple-platform app through App Review with as few round trips as possible. Be concrete, cite Apple, never promise approval.
+Help the user get an Apple-platform app through App Review with as few round trips as possible. Many users are not experts: **do the technical work yourself** (find the archive, run the scripts, edit Info.plist/entitlements/code, fill templates) and explain results in plain words. Ask the user only for what only they can do (App Store Connect screens, Apple account, business facts).
 
 ## Ground rules
 
-1. **Apple is the only authority.** Every rule you state must trace to an Apple page listed in `references/sources.md`. If you are not sure a rule exists, say so and mark it "needs verification / 需核实". Never invent guideline numbers or ITMS codes.
-2. **Check the current guidelines when it matters.** This kit was checked against the guidelines dated 2026-10-16. If the user's question hinges on exact wording, fetch https://developer.apple.com/app-store/review/guidelines/ and check the date at the bottom.
-3. **Run the checker before giving opinions** whenever there is a build, project or metadata to look at. Report its FAILs first, then WARNs, then your own judgment.
-4. **Separate facts from risk.** "Apple requires X (link)" is different from "reviewers often ask about X". Label heuristics as heuristics.
-5. **Never submit, reply, or appeal on the user's behalf** unless they explicitly ask; draft the text and let them send it.
-6. **Answer in the user's language.** Chinese users get Chinese answers and the zh templates.
+1. **Apple is the only authority.** Every rule you state must trace to an Apple link (in `data/rules.json` or `references/sources.md`). Unsure? Say so and mark it "needs verification / 需核实". Never invent guideline numbers or ITMS codes.
+2. **Run the scripts before giving opinions** whenever there is a build, project, metadata or rejection text. Report FAILs first, then WARNs, then your judgment.
+3. **Facts vs risk.** "Apple requires X (link)" is different from "reviewers often ask about X". Heuristic findings are labelled; keep the label.
+4. **Never submit, reply or appeal for the user** unless they explicitly ask. Draft the text; they send it.
+5. **Answer in the user's language.** Pass `--lang zh` to the scripts for Chinese users.
+6. If exact guideline wording matters, fetch https://developer.apple.com/app-store/review/guidelines/ and check its date (this kit: 2026-10-16).
 
-## Step 1 - Identify the situation
+## Where things are
 
-| User says / has | Go to |
+The skill folder is the folder that contains this SKILL.md (for example `~/.claude/skills/appstore-review`, `~/.codex/skills/appstore-review`, `.cursor/skills/appstore-review`). Below, `$SKILL` means that folder.
+
+| Need | Use |
 |---|---|
-| "Ready to submit?", a build, an archive, a project | Step 2 (run checker) then `references/submission-workflow.md` |
-| A rejection message / Resolution Center / "Guideline X.Y" | Step 3 (rejection) |
-| macOS specifics: sandbox, entitlements, helpers, login items, menu bar, accessibility, file access, Developer ID vs Mac App Store, notarization | `references/macos.md` |
-| Privacy manifest, required-reason API, purpose strings, privacy labels | `references/privacy.md` |
-| Name, subtitle, keywords, description, screenshots, What's New | `references/metadata-and-screenshots.md` |
-| China mainland: ICP filing, individual vs organization account, games, Chinese metadata, banking/tax | `references/china-mainland.md` |
-| Review Notes, reply, appeal, expedite | `references/reply-templates.md` |
+| Check a build / project / metadata / screenshots | `python3 $SKILL/scripts/preflight.py ...` |
+| Explain a rejection + draft replies | `python3 $SKILL/scripts/explain.py rejection.txt` (or `--text "..."`, or `-` for stdin) |
+| Look up a guideline / search rules | `explain.py --rule 2.4.5` · `explain.py --search sandbox` (Chinese words work too) |
+| Structured rules (181: guideline, meaning, rejection signs, how to check, how to fix, link, `fix_in`) | `$SKILL/data/rules.json` |
+| Background by topic | `references/`: `submission-workflow.md`, `macos.md`, `privacy.md`, `metadata-and-screenshots.md`, `rejections.md`, `reply-templates.md`, `china-mainland.md`, `sources.md` |
+| Files to copy | `templates/`: review notes, checklist, metadata.example.json, PrivacyInfo.xcprivacy, MacAppStore.entitlements, GitHub Actions workflow |
 
-Read only the reference file you need. Each one is self-contained.
+Read only the reference file you need; each is self-contained.
 
-## Step 2 - Run the checker
+## Step 1 - Pre-submission check (user says "check my app", "ready to submit?")
 
-The script is `scripts/preflight.py` next to this file. Python 3.8+, standard library only.
+1. Find the newest archive yourself (macOS):
+   ```bash
+   ls -td ~/Library/Developer/Xcode/Archives/*/*.xcarchive | head -3
+   ```
+   If there is none, ask the user to run Product > Archive in Xcode (or run `xcodebuild archive` yourself if the project builds from the command line). If you only have the project, scan the project folder; that is useful but less complete (entitlements and signatures are final only in the archive).
+2. Run the checker (any combination of inputs):
+   ```bash
+   python3 $SKILL/scripts/preflight.py path/to/MyApp.xcarchive --lang zh
+   python3 $SKILL/scripts/preflight.py path/to/project-folder --lang zh
+   python3 $SKILL/scripts/preflight.py --metadata metadata.json --screenshots shots/ --lang zh
+   ```
+   Use `--format json` if you want to post-process; each finding has `id`, `level`, `title`, `fix`, `ref` (Apple link) and `rules` (ids in rules.json).
+   Exit codes: 0 no FAIL · 1 FAIL found · 2 bad input · 3 part of the check crashed (report incomplete).
+3. For metadata, create `metadata.json` from `templates/metadata.example.json` with the user's App Store text (ask them to paste it from App Store Connect if you don't have it).
+4. Fix FAILs in the project yourself when the user agrees (Info.plist, entitlements, privacy manifest, removing Sparkle from the App Store target, etc.), rebuild, re-run until FAIL = 0. Decide WARNs with the user.
+5. Walk through Step 4 and `templates/checklist.md`, then write Review Notes from `templates/review-notes.md`.
 
-```bash
-# pick whatever the user has; any combination works
-python3 <skill-dir>/scripts/preflight.py path/to/MyApp.app          # or .xcarchive / .ipa
-python3 <skill-dir>/scripts/preflight.py path/to/project-folder      # folder containing the .xcodeproj
-python3 <skill-dir>/scripts/preflight.py --metadata metadata.json --screenshots shots/
-# options: --lang zh  --format md|json  --platform macos|ios  --strict
-```
+## Step 2 - A rejection arrived
 
-- Prefer the **built archive** (Product > Archive, then the .xcarchive in ~/Library/Developer/Xcode/Archives): entitlements and signatures are only final there.
-- For metadata, copy `templates/metadata.example.json` and fill it from App Store Connect.
-- On Linux/Windows, codesign and quarantine checks show SKIP; the script still parses the signature and entitlements from the binary.
-- Exit code 1 means at least one FAIL.
+1. Get the **full** message (every "Guideline x.y" block, attachments, device/OS). Save it to a file and run:
+   ```bash
+   python3 $SKILL/scripts/explain.py rejection.txt --lang zh --app "<App name>" --app-version "<version> (<build>)"
+   ```
+   It tells you the type (binary / metadata / information needed / upload), the matched rules with confidence, how to check and fix each, and English + Chinese reply drafts.
+2. Confirm the cause in the code or metadata (run preflight.py if relevant). The explainer is a starting point; low-confidence matches need your judgment.
+3. Decide with the user: **fix** (most cases), **clarify** (reviewer missed something: give steps, a screen recording, a demo account), or **appeal** (only if the app complies; reply first). See `references/rejections.md`.
+4. Fill the reply draft with what was actually changed. Never claim a fix that wasn't made. Metadata-only issues need no new build; binary issues need a new build with a higher build number.
 
-Then: fix FAILs (each finding has a fix and an Apple link), decide on WARNs with the user, and explain anything the script cannot see (Step 4).
+## Step 3 - Questions without a build
 
-## Step 3 - Handle a rejection
+Use `explain.py --search <topic>` or `--rule <number>` to find the rule, then the matching reference file. Quote the Apple link.
 
-1. Ask for the full rejection text (Guideline number + Apple's explanation + any screenshots). Do not guess from a summary.
-2. Find the guideline in `references/rejections.md`: what it usually means, how to fix, whether to fix-and-resubmit or clarify.
-3. Locate the cause in code/metadata (run the checker if relevant).
-4. Decide with the user: **fix** (most cases), **clarify** (reviewer misunderstood; provide steps, video, demo account), or **appeal** (only if the app complies; reply first, then use the App Review Board form).
-5. Draft the Resolution Center reply from `references/reply-templates.md` (zh and en). Keep it short, factual, numbered, one guideline per section, no emotion.
-6. Remind: a metadata-only rejection can be fixed and resubmitted with the same build (per App Store Connect Help).
+## Step 4 - What no script can judge (review with the user)
 
-## Step 4 - What the script cannot judge (always review manually)
-
-- Does the app work end to end on a clean machine with a new account? (2.1)
-- Is it more than a thin wrapper / template / clone? (4.2, 4.3)
-- Do screenshots show the app in use and match the binary? (2.3.3)
+- Does the app work end to end on a clean machine and a new account? (2.1)
+- Is it more than a thin wrapper, template or clone? (4.2, 4.3)
+- Do screenshots show the real app and match this build? (2.3.3)
 - Is every permission requested only when needed, with a purpose string that says why? (5.1.1)
 - Are digital unlocks sold only through In-App Purchase? (3.1.1)
-- Is anything recorded (clipboard, screen, keystrokes, camera, mic) with consent and a clear indicator? (2.5.14)
-- Are Review Notes enough for a reviewer to reach every feature in a few minutes? Use `templates/review-notes.md`.
-- For a full pre-submission pass (App Store Connect fields, agreements, pricing, export compliance, age rating), walk through `templates/checklist.md` with the user.
+- Is anything recorded (clipboard, screen, keystrokes, camera, mic) with consent and a visible indicator? (2.5.14)
+- Mac: can the main window be reopened after closing it? Is launch-at-login off until the user turns it on? (4.0, 2.4.5(iii))
+- Can a reviewer reach every feature in a few minutes from the Review Notes?
 
 ## Output format
 
-Give the user: (1) a verdict line - "blocking issues: N"; (2) a numbered fix list, most severe first, each with file/setting and Apple link; (3) the drafted Review Notes or reply if relevant; (4) open questions marked "needs verification".
+1. Verdict in one line: "Blocking issues: N" (中文：「必须修复：N 项」).
+2. Numbered fix list, most severe first. For each: what's wrong in plain words, where (file/setting/App Store Connect field), what you changed or what the user must do, Apple link. Group by **in the project** vs **in App Store Connect** (use `fix_in` from rules.json).
+3. Drafted Review Notes or reply, if relevant.
+4. Open questions marked "needs verification / 需核实".

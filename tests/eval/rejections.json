@@ -1,0 +1,348 @@
+{
+ "note": "Synthetic rejection messages written for this project in the style of App Review messages. They are NOT real cases.",
+ "samples": [
+  {
+   "id": "crash-launch",
+   "expect_type": "binary",
+   "expect": [
+    "2.1(a)"
+   ],
+   "text": "Guideline 2.1 - Performance - App Completeness\n\nIssue Description\n\nThe app crashed on launch when we tapped Get Started. We have attached detailed crash logs to help troubleshoot this issue.\n\nReview device details:\n- Device type: MacBook Pro\n- OS version: macOS 26.1\n\nNext Steps\nTest the app on supported devices to identify and resolve bugs and stability issues before submitting for review.",
+   "note": ""
+  },
+  {
+   "id": "demo-account",
+   "expect_type": "binary",
+   "expect": [
+    "2.1(a)-demo"
+   ],
+   "text": "Guideline 2.1 - Performance - App Completeness\n\nWe were unable to sign in with the demo account credentials you provided. The user name and password returned an error message.\n\nNext Steps\nPlease provide a demo account with full access to all features in the App Review Information section of App Store Connect.",
+   "note": ""
+  },
+  {
+   "id": "iap-missing",
+   "expect_type": "binary",
+   "expect": [
+    "2.1(b)"
+   ],
+   "text": "Guideline 2.1 - Performance - App Completeness\n\nWe were unable to locate the in-app purchase products in your app. The products could not be found or were not submitted for review.\n\nNext Steps\nSubmit the in-app purchase products for review and make sure they are visible in the app. If they are not available in the app, explain why in the review notes.",
+   "note": ""
+  },
+  {
+   "id": "info-needed",
+   "expect_type": "info",
+   "expect": [
+    "2.1-info"
+   ],
+   "text": "Guideline 2.1 - Information Needed\n\nWe need additional information about your app before we can continue the review.\n\n1. Who are the target users of the app?\n2. Does the app require any hardware to function?\n3. Are there any paid content or services sold outside the app?\n\nPlease reply to this message in App Store Connect.",
+   "note": ""
+  },
+  {
+   "id": "sandbox",
+   "expect_type": "binary",
+   "expect": [
+    "2.4.5(i)"
+   ],
+   "text": "Guideline 2.4.5(i) - Performance\n\nYour app incorporates entitlements that are not needed for its core functionality:\n\ncom.apple.security.temporary-exception.files.absolute-path.read-write\ncom.apple.security.files.all\n\nNext Steps\nRemove the unnecessary entitlements, or reply explaining which features require them and how to use those features.",
+   "note": ""
+  },
+  {
+   "id": "login-item",
+   "expect_type": "binary",
+   "expect": [
+    "2.4.5(iii)"
+   ],
+   "text": "Guideline 2.4.5(iii) - Performance\n\nYour app launches automatically at login without obtaining the user's consent. The login item is enabled by default on first launch.\n\nNext Steps\nMake launch at login an option the user turns on themselves.",
+   "note": ""
+  },
+  {
+   "id": "sparkle",
+   "expect_type": "binary",
+   "expect": [
+    "2.4.5(vii)"
+   ],
+   "text": "Guideline 2.4.5(vii) - Performance\n\nYour app includes an update mechanism that bypasses the Mac App Store. We found the Sparkle framework and a \"Check for Updates\" menu item.\n\nNext Steps\nRemove the update mechanism. Apps on the Mac App Store must use the Mac App Store to distribute updates.",
+   "note": ""
+  },
+  {
+   "id": "license-key",
+   "expect_type": "binary",
+   "expect": [
+    "2.4.5(vi)"
+   ],
+   "text": "Guideline 2.4.5(vi) - Performance\n\nYour app requires a license key to unlock its full functionality. Mac App Store apps may not require license keys or implement their own copy protection.",
+   "note": ""
+  },
+  {
+   "id": "root",
+   "expect_type": "binary",
+   "expect": [
+    "2.4.5(v)"
+   ],
+   "text": "Guideline 2.4.5(v) - Performance\n\nYour app requests escalation to root privileges by prompting for the administrator password when installing its helper tool.",
+   "note": ""
+  },
+  {
+   "id": "2.4.5-no-sub",
+   "expect_type": "binary",
+   "expect": [
+    "2.4.5(vii)"
+   ],
+   "text": "Guideline 2.4.5 - Performance\n\nWe noticed that your app checks for updates outside the Mac App Store using its own updater (Sparkle).",
+   "note": ""
+  },
+  {
+   "id": "mac-window",
+   "expect_type": "binary",
+   "expect": [
+    "4.0-mac-window"
+   ],
+   "text": "Guideline 4.0 - Design\n\nWe noticed that when the user closes the main application window there is no menu item to re-open it. Clicking the Dock icon does not reopen the window either.\n\nNext Steps\nIt would be appropriate for the app to implement a Window menu that lists the main window so it can be reopened.",
+   "note": ""
+  },
+  {
+   "id": "web-wrapper",
+   "expect_type": "binary",
+   "expect": [
+    "4.2"
+   ],
+   "text": "Guideline 4.2 - Design - Minimum Functionality\n\nThe usefulness of your app is limited by the minimal functionality it currently provides. Your app is primarily a repackaged website and does not provide an app-like experience with native features.",
+   "note": ""
+  },
+  {
+   "id": "spam",
+   "expect_type": "binary",
+   "expect": [
+    "4.3(b)"
+   ],
+   "text": "Guideline 4.3(b) - Design - Spam\n\nYour app duplicates the content and functionality of apps already widely available on the App Store. This category is saturated, and your app doesn't offer a unique experience.",
+   "note": ""
+  },
+  {
+   "id": "siwa",
+   "expect_type": "binary",
+   "expect": [
+    "4.8"
+   ],
+   "text": "Guideline 4.8 - Design - Login Services\n\nYour app uses a third-party login service, but does not appear to offer an equivalent login option with the following features: limits data collection to name and email address, allows users to keep their email private, and does not collect interactions for advertising without consent. Sign in with Apple is a login service that meets these requirements.",
+   "note": ""
+  },
+  {
+   "id": "purpose-string",
+   "expect_type": "binary",
+   "expect": [
+    "5.1.1(ii)"
+   ],
+   "text": "Guideline 5.1.1 - Legal - Privacy - Data Collection and Storage\n\nWe noticed that your app requests the user's consent to access the camera, but doesn't sufficiently explain the use of the camera in the purpose string.\n\nTo help users understand why your app is requesting access, the permission request alert should clearly and completely describe how your app will use the requested information. Update NSCameraUsageDescription.",
+   "note": ""
+  },
+  {
+   "id": "account-deletion",
+   "expect_type": "binary",
+   "expect": [
+    "5.1.1(v)"
+   ],
+   "text": "Guideline 5.1.1(v) - Data Collection and Storage\n\nThe app supports account creation but does not include an option to initiate account deletion. Apps that support account creation must also offer account deletion to give users more control of the data they've shared while using an app.",
+   "note": ""
+  },
+  {
+   "id": "privacy-policy",
+   "expect_type": "metadata",
+   "expect": [
+    "5.1.1(i)"
+   ],
+   "text": "Metadata Rejected\n\nGuideline 5.1.1 - Legal - Privacy - Data Collection and Storage\n\nThe app's privacy policy link in App Store Connect is not accessible and the app does not include a link to the privacy policy within the app.",
+   "note": ""
+  },
+  {
+   "id": "att",
+   "expect_type": "binary",
+   "expect": [
+    "5.1.2(i)"
+   ],
+   "text": "Guideline 5.1.2 - Legal - Privacy - Data Use and Sharing\n\nThe app privacy information you provided in App Store Connect indicates you collect data in order to track the user, but the app does not use App Tracking Transparency to request the user's permission before tracking their activity.",
+   "note": ""
+  },
+  {
+   "id": "subscription-info",
+   "expect_type": "binary",
+   "expect": [
+    "3.1.2(c)"
+   ],
+   "text": "Guideline 3.1.2 - Business - Payments - Subscriptions\n\nWe noticed that your app did not fully meet the terms and conditions for auto-renewable subscriptions. The app's binary is missing a functional link to the Terms of Use (EULA) and the purchase flow does not show the length of subscription and price.",
+   "note": ""
+  },
+  {
+   "id": "iap-required",
+   "expect_type": "binary",
+   "expect": [
+    "3.1.1"
+   ],
+   "text": "Guideline 3.1.1 - Business - Payments - In-App Purchase\n\nWe noticed that your app offers paid digital content that is unlocked using a mechanism other than in-app purchase. Specifically, premium features are unlocked with an access code purchased on your website.",
+   "note": ""
+  },
+  {
+   "id": "restore",
+   "expect_type": "binary",
+   "expect": [
+    "3.1.1-restore"
+   ],
+   "text": "Guideline 3.1.1 - Business - Payments - In-App Purchase\n\nWe found that your app offers in-app purchases that can be restored but does not include a \"Restore Purchases\" feature to allow users to restore the previously purchased in-app purchases.",
+   "note": ""
+  },
+  {
+   "id": "screenshots",
+   "expect_type": "metadata",
+   "expect": [
+    "2.3.3"
+   ],
+   "text": "Metadata Rejected\n\nGuideline 2.3.3 - Performance - Accurate Metadata\n\nThe screenshots do not show the actual app in use in the majority of the screenshots. They only show the splash screen and marketing materials.",
+   "note": ""
+  },
+  {
+   "id": "other-platform",
+   "expect_type": "metadata",
+   "expect": [
+    "2.3.10"
+   ],
+   "text": "Guideline 2.3.10 - Performance - Accurate Metadata\n\nWe noticed that your app or its metadata includes irrelevant third-party platform information. Specifically, the description mentions Android and Windows.",
+   "note": ""
+  },
+  {
+   "id": "keywords",
+   "expect_type": "metadata",
+   "expect": [
+    "2.3.7"
+   ],
+   "text": "Guideline 2.3.7 - Performance - Accurate Metadata\n\nYour app's keywords include popular app names and trademarked terms that are not relevant to your app.",
+   "note": ""
+  },
+  {
+   "id": "support-url",
+   "expect_type": "metadata",
+   "expect": [
+    "1.5"
+   ],
+   "text": "Guideline 1.5 - Safety - Developer Information\n\nThe support URL provided in App Store Connect, https://example.com, does not direct to a website with information users can use to ask questions and request support.",
+   "note": ""
+  },
+  {
+   "id": "hidden-features",
+   "expect_type": "binary",
+   "expect": [
+    "2.5.19"
+   ],
+   "text": "Guideline 2.5.19 - Software Requirements\n\nWe found that your app includes hidden features controlled by a remote configuration switch that changes the app's functionality after review.",
+   "note": ""
+  },
+  {
+   "id": "recording",
+   "expect_type": "binary",
+   "expect": [
+    "2.5.14"
+   ],
+   "text": "Guideline 2.5.14 - Performance - Software Requirements\n\nYour app records clipboard history and keystrokes without obtaining explicit user consent and without a clear indication that recording is active.",
+   "note": ""
+  },
+  {
+   "id": "private-api",
+   "expect_type": "binary",
+   "expect": [
+    "2.5.1"
+   ],
+   "text": "Guideline 2.5.1 - Performance - Software Requirements\n\nYour app uses or references the following non-public or deprecated APIs: _CGSDefaultConnection. The use of non-public APIs is not permitted.",
+   "note": ""
+  },
+  {
+   "id": "ip",
+   "expect_type": "binary",
+   "expect": [
+    "5.2.1"
+   ],
+   "text": "Guideline 5.2.1 - Legal - Intellectual Property\n\nYour app includes content that resembles a third-party brand's trademark. Please provide documentation that you have authorization to use this third-party material.",
+   "note": ""
+  },
+  {
+   "id": "ugc",
+   "expect_type": "binary",
+   "expect": [
+    "1.2"
+   ],
+   "text": "Guideline 1.2 - Safety - User-Generated Content\n\nYour app enables the display of user-generated content but does not have the required precautions: a mechanism to report offensive content, the ability to block abusive users, and a method for filtering objectionable material.",
+   "note": ""
+  },
+  {
+   "id": "no-guideline-privacy-manifest",
+   "expect_type": "upload",
+   "expect": [
+    "ASC-privacy-manifest"
+   ],
+   "text": "ITMS-91053: Missing API declaration - Your app's code in the \"MyApp\" file references one or more APIs that require reasons, including the following API categories: NSPrivacyAccessedAPICategoryUserDefaults. While no action is required at this time, starting May 1, 2024, when you upload a new app or app update, you must include a NSPrivacyAccessedAPITypes array in your app's privacy manifest.",
+   "note": "Upload email; ITMS number used only as text for matching"
+  },
+  {
+   "id": "no-guideline-quarantine",
+   "expect_type": "unknown",
+   "expect": [
+    "ASC-quarantine"
+   ],
+   "text": "We could not process your upload. One or more files in the app bundle have the com.apple.quarantine extended attribute. Remove the extended attribute and upload again.",
+   "note": ""
+  },
+  {
+   "id": "no-guideline-sandbox-zh",
+   "expect_type": "unknown",
+   "expect": [
+    "2.4.5(i)"
+   ],
+   "text": "审核员说我们的 Mac App 没有开启 App Sandbox，而且 helper 也没有沙盒（not sandboxed），要求我们修改 entitlement。",
+   "note": ""
+  },
+  {
+   "id": "zh-guideline",
+   "expect_type": "metadata",
+   "expect": [
+    "2.3.10"
+   ],
+   "text": "准则 2.3.10 - 性能 - 准确的元数据：你的 App 描述中提到了 Android 等其他平台。",
+   "note": "Description-only issue, so it is fixable in App Store Connect"
+  },
+  {
+   "id": "multi",
+   "expect_type": "binary",
+   "expect": [
+    "2.1(a)-demo",
+    "2.3.3"
+   ],
+   "text": "Guideline 2.1 - Performance - App Completeness\n\nWe were unable to sign in with the demo account you provided.\n\nGuideline 2.3.3 - Performance - Accurate Metadata\n\nYour screenshots only show the login screen and do not show the app in use.",
+   "note": ""
+  },
+  {
+   "id": "design-generic",
+   "expect_type": "binary",
+   "expect": [
+    "4.0"
+   ],
+   "text": "Guideline 4.0 - Design\n\nParts of the app's user interface were crowded and difficult to use. The layout was not displayed properly on the smallest window size.",
+   "note": ""
+  },
+  {
+   "id": "china-icp",
+   "expect_type": "binary",
+   "expect": [
+    "5"
+   ],
+   "text": "Guideline 5 - Legal\n\nYour app is offered in China mainland and requires an ICP filing number. Provide the ICP filing number in App Store Connect.",
+   "note": ""
+  },
+  {
+   "id": "ipv6",
+   "expect_type": "binary",
+   "expect": [
+    "2.5.5"
+   ],
+   "text": "Guideline 2.1 - Performance - App Completeness\n\nThe app displayed a \"no internet connection\" error when we were connected to an IPv6 network. Apps must support IPv6-only networks.",
+   "note": "Apple often files IPv6 under 2.1; second match expected"
+  }
+ ]
+}

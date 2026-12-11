@@ -51,7 +51,7 @@ import tempfile
 import zipfile
 from datetime import datetime, timezone
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 BT = chr(96)
 
 # --------------------------------------------------------------------------
@@ -173,7 +173,8 @@ API_USAGE = [
 ]
 
 MAC_SCREENSHOT_SIZES = {(1280, 800), (1440, 900), (2560, 1600), (2880, 1800)}
-EXCLUDE_DIRS = {".git", "Pods", "Carthage", "DerivedData", ".build", "build", "node_modules", "SourcePackages", "vendor", ".swiftpm", "fastlane"}
+EXCLUDE_DIRS = {".git", "Pods", "Carthage", "DerivedData", ".build", "build", "node_modules", "SourcePackages", "vendor", ".swiftpm", "fastlane",
+                ".appstore-review", ".claude", ".cursor", ".codex", ".agents", "appstore-review-skill"}
 EXCLUDE_SUFFIX = (".xcodeproj", ".xcworkspace", ".app", ".xcarchive", ".dSYM", ".framework")
 SOURCE_EXT = {".swift", ".m", ".mm", ".h", ".c", ".cpp"}
 
@@ -185,7 +186,7 @@ M = {
  "missing_key": ("Info.plist is missing {key}", "Info.plist 缺少 {key}", "Add {key} to the target's Info.plist or build settings.", "在 target 的 Info.plist 或 Build Settings 中补上 {key}。"),
  "unresolved_var": ("{key} still contains an unresolved build variable: {value}", "{key} 里还有未展开的构建变量：{value}", "Built bundles must contain final values. Check the build setting that should expand it.", "打包产物里必须是最终值，检查对应的 Build Setting。"),
  "short_version_bad": ("CFBundleShortVersionString '{value}' is not period-separated integers", "CFBundleShortVersionString「{value}」不是用点分隔的整数", "Use a version such as 1.2.0 (digits and periods only).", "改成 1.2.0 这种只含数字和点的格式。"),
- "short_version_parts": ("CFBundleShortVersionString '{value}' has {n} component(s); Apple documents the format as three integers", "CFBundleShortVersionString「{value}」只有 {n} 段，Apple 文档写的是三段整数", "Prefer Major.Minor.Patch, e.g. 1.0.0. Shorter versions are common; whether they are ever rejected needs verification.", "建议用 主.次.修订，例如 1.0.0。较短写法很常见，是否会被拒需核实。"),
+ "short_version_parts": ("CFBundleShortVersionString '{value}' has {n} component(s); Apple documents the format as three integers", "CFBundleShortVersionString「{value}」只有 {n} 段，Apple 文档写的是三段整数", "Prefer Major.Minor.Patch, e.g. 1.0.0, to match Apple's documented format.", "建议用 主.次.修订（例如 1.0.0），与 Apple 文档的格式一致。"),
  "build_version_bad": ("CFBundleVersion '{value}' is not one to three period-separated integers", "CFBundleVersion「{value}」不是 1~3 段点分隔整数", "Use a build number such as 42 or 1.0.42, and increase it for every upload.", "改成 42 或 1.0.42 这种格式，每次上传都要递增。"),
  "no_category": ("LSApplicationCategoryType is missing", "缺少 LSApplicationCategoryType（App 分类）", "Set App Category in the target's General tab; it should match the primary category in App Store Connect.", "在 Target > General 设置 App Category，并与 App Store Connect 主分类一致。"),
  "bad_category": ("LSApplicationCategoryType '{value}' is not a public.app-category.* value", "LSApplicationCategoryType「{value}」不是 public.app-category.* 格式", "Pick a value from Apple's list.", "从 Apple 的分类列表里选一个值。"),
@@ -201,9 +202,9 @@ M = {
  "sandbox_ok": ("App Sandbox is enabled", "已开启 App Sandbox", "", ""),
  "nested_sandbox": ("Nested executable {name} is not sandboxed", "内嵌可执行文件 {name} 没有开启沙盒", "Helpers, login items, XPC services and extensions in a Mac App Store app each need the sandbox entitlement (command-line helpers: app-sandbox + com.apple.security.inherit).", "Mac App Store 应用里的 helper、登录项、XPC 服务和扩展都要单独开启沙盒（命令行 helper 需 app-sandbox + com.apple.security.inherit）。"),
  "get_task_allow": ("com.apple.security.get-task-allow is true in {name}", "{name} 里 com.apple.security.get-task-allow 为 true", "This is a debug-signed build. Archive with Release and export via Distribute App > App Store Connect.", "这是调试签名的包。用 Release 配置 Archive，并通过 Distribute App > App Store Connect 导出。"),
- "temp_exception": ("Temporary exception entitlement {ent}", "使用了临时例外权限 {ent}", "Expect App Review to ask why. Prefer user-selected files, security-scoped bookmarks or app groups. If you must keep it, explain the user-facing feature in Review Notes.", "审核很可能追问原因。优先改用用户选择文件、security-scoped bookmark 或 App Group；必须保留时在审核备注说明对应功能。"),
+ "temp_exception": ("Temporary exception entitlement {ent}", "使用了临时例外权限 {ent}", "Prefer user-selected files, security-scoped bookmarks or app groups. If you keep it, App Store Connect asks for 'App Sandbox information' on each temporary exception: how to assess it, why the app needs it, what it enables (and a Feedback Assistant bug ID if it works around a missing sandbox feature): https://developer.apple.com/help/app-store-connect/reference/app-uploads/app-sandbox-information", "优先改用用户选择文件、security-scoped bookmark 或 App Group。如果保留，App Store Connect 要求为每个临时例外填写“App Sandbox 信息”：如何验证、为什么需要、启用了什么功能（若是为了绕过沙盒缺失的功能，还要附反馈助理的 Bug 编号）：https://developer.apple.com/help/app-store-connect/reference/app-uploads/app-sandbox-information"),
  "risky_ent": ("Entitlement {ent} needs a clear justification", "权限 {ent} 需要充分理由", "{why}", "{why_zh}"),
- "files_all": ("com.apple.security.files.all is enabled", "开启了 com.apple.security.files.all（访问全部文件）", "Broad file access draws scrutiny. Use user-selected access and bookmarks unless the core feature truly needs it, and explain it in Review Notes. When App Review accepts this entitlement needs verification.", "大范围文件访问会被重点审查。除非核心功能确实需要，改用用户选择 + 书签，并在审核备注说明。什么情况下会被接受需核实。"),
+ "files_all": ("com.apple.security.files.all is enabled", "开启了 com.apple.security.files.all（访问全部文件）", "Broad file access draws scrutiny. Use user-selected access and bookmarks unless the core feature truly needs it, and explain in Review Notes which feature needs it.", "大范围文件访问会被重点审查。除非核心功能确实需要，改用用户选择 + 书签，并在审核备注说明是哪个功能需要。"),
  "app_group_format": ("App group '{value}' does not use group.<name> or <TeamID>.<name>", "App Group「{value}」不是 group.<名称> 或 <TeamID>.<名称> 格式", "Use one of the documented formats.", "改成文档里的两种格式之一。"),
  "hardened_info": ("Hardened Runtime flag is {state}", "Hardened Runtime：{state}", "Not required for Mac App Store builds, but required for Developer ID notarization.", "Mac App Store 不强制；走 Developer ID 公证则必须开启。"),
  "cs_ent": ("Hardened Runtime exception {ent}", "Hardened Runtime 例外权限 {ent}", "Each exception weakens protection. Keep only what you need and document why.", "每个例外都会削弱保护，只保留确实需要的并写明原因。"),
@@ -263,6 +264,13 @@ M = {
  "shot_unknown": ("{file}: could not read image size", "{file}：无法读取图片尺寸", "Use PNG or JPEG.", "使用 PNG 或 JPEG。"),
  "nothing": ("Nothing recognizable at {path}", "{path} 下没有可识别的内容", "Pass a .app, .xcarchive, .ipa, project folder, Info.plist, .entitlements or PrivacyInfo.xcprivacy.", "请传入 .app、.xcarchive、.ipa、工程目录、Info.plist、.entitlements 或 PrivacyInfo.xcprivacy。"),
  "platform": ("Detected: {kind}, platform {platform}", "识别为：{kind}，平台 {platform}", "", ""),
+ "info_missing": ("Info.plist not found in {file}", "{file} 里没有 Info.plist", "Is this really a built app? Point the checker at the .app inside Products/Applications, or at the .xcarchive.", "这真的是打包好的 App 吗？请指向 Products/Applications 里的 .app，或直接指向 .xcarchive。"),
+ "exe_missing": ("Main executable '{name}' not found", "找不到主可执行文件「{name}」", "CFBundleExecutable must name a file in the bundle. Re-archive in Xcode.", "CFBundleExecutable 必须指向包内存在的文件。请在 Xcode 重新归档。"),
+ "exe_bad": ("Main executable '{name}' is not a valid Mach-O file (damaged or truncated?)", "主可执行文件「{name}」不是有效的 Mach-O（文件损坏或不完整？）", "Re-archive and re-export; do not copy builds through tools that alter files.", "重新归档导出；不要用会改动文件的工具拷贝构建产物。"),
+ "plist_type": ("{key} has the wrong type in {file} (expected {expected}, found {found})", "{file} 中 {key} 的类型不对（应为 {expected}，实际是 {found}）", "Fix the value type in the target's Info tab or the plist file. The checker ignored this value.", "在 target 的 Info 页或 plist 文件中改正类型。检查器已跳过这个值。"),
+ "pm_structure": ("Privacy manifest structure is invalid: {what}", "隐私清单结构不正确：{what}", "Start from templates/PrivacyInfo.xcprivacy and keep the documented keys and types.", "从 templates/PrivacyInfo.xcprivacy 模板开始，保持文档规定的键和类型。"),
+ "meta_structure": ("Metadata file must be a JSON object like templates/metadata.example.json", "元数据文件必须是 JSON 对象，格式见 templates/metadata.example.json", "Copy the example file and fill in your values.", "复制示例文件再填写你的内容。"),
+ "internal_error": ("Part of the check could not run ({what}): {err}", "部分检查没能完成（{what}）：{err}", "The rest of the report is still valid. Please report this with the file type you used (no private data needed).", "报告其余部分仍然有效。欢迎反馈你使用的文件类型（不需要提供隐私数据）。"),
 }
 
 LEVELS = ["FAIL", "WARN", "INFO", "PASS", "SKIP"]
@@ -622,6 +630,13 @@ def check_privacy_manifest(r, path, root):
     except Exception:
         r.add("FAIL", "parse_error", ref="privacy_manifest", file=rel(path, root))
         return set()
+    if not isinstance(pm, dict):
+        r.add("FAIL", "pm_structure", ref="privacy_manifest", what="root is not a dictionary")
+        return set()
+    entries = pm.get("NSPrivacyAccessedAPITypes", []) or []
+    if not isinstance(entries, list) or not all(isinstance(e, dict) for e in entries):
+        r.add("FAIL", "pm_structure", ref="privacy_manifest", what="NSPrivacyAccessedAPITypes must be an array of dictionaries")
+        return set()
     r.add("PASS", "pm_ok", ref="privacy_manifest", file=rel(path, root))
     declared = set()
     if pm.get("NSPrivacyTracking") is True and not pm.get("NSPrivacyTrackingDomains"):
@@ -629,7 +644,9 @@ def check_privacy_manifest(r, path, root):
     for entry in pm.get("NSPrivacyAccessedAPITypes", []) or []:
         cat = entry.get("NSPrivacyAccessedAPIType")
         reasons = entry.get("NSPrivacyAccessedAPITypeReasons") or []
-        if cat not in RR_REASONS:
+        if not isinstance(reasons, list):
+            reasons = [reasons]
+        if not isinstance(cat, str) or cat not in RR_REASONS:
             r.add("FAIL", "pm_bad_cat", ref="rr_api", cat=cat, file=rel(path, root))
             continue
         declared.add(cat)
@@ -793,6 +810,10 @@ def run_project(r, root, platform_opt, use_source):
     else:
         platform = "macos" if "MACOSX_DEPLOYMENT_TARGET" in settings else "ios"
     r.add("INFO", "platform", kind="Xcode project" if projs else "folder", platform=platform)
+    if not projs and not any(os.path.basename(f).endswith("Info.plist") for f in walk_files(root, exts={".plist"})) \
+            and not os.path.isfile(os.path.join(root, "Package.swift")):
+        r.add("FAIL", "nothing", path=root)
+        return platform
 
     def first(key):
         vals = settings.get(key)
@@ -849,7 +870,7 @@ def run_project(r, root, platform_opt, use_source):
 
 def bundle_parts(app):
     """(platform, info_path, exe_dir, resources_dir, contents_dir)"""
-    if os.path.isfile(os.path.join(app, "Contents", "Info.plist")):
+    if os.path.isdir(os.path.join(app, "Contents")):
         c = os.path.join(app, "Contents")
         return "macos", os.path.join(c, "Info.plist"), os.path.join(c, "MacOS"), os.path.join(c, "Resources"), c
     return "ios", os.path.join(app, "Info.plist"), app, app, app
@@ -882,27 +903,59 @@ def nested_code(contents, platform, main_exe):
                     yield "MacOS/" + e, os.path.join(md, e)
 
 
+STR_KEYS = ("CFBundleIdentifier", "CFBundleShortVersionString", "CFBundleVersion", "CFBundleExecutable", "CFBundleName",
+            "CFBundleDisplayName", "CFBundleIconFile", "CFBundleIconName", "LSApplicationCategoryType", "LSMinimumSystemVersion",
+            "MinimumOSVersion", "SUFeedURL", "NSHumanReadableCopyright")
+
+
+def sanitize_info(r, info, fname):
+    """Drop values with the wrong type (reported) so later checks never crash."""
+    out = dict(info)
+    for k, v in info.items():
+        want = None
+        if k in STR_KEYS or (k.startswith("NS") and k.endswith("UsageDescription")):
+            want, ok = "string", isinstance(v, str)
+        elif k == "ITSAppUsesNonExemptEncryption":
+            want, ok = "boolean", isinstance(v, bool)
+        else:
+            continue
+        if not ok:
+            r.add("FAIL", "plist_type", key=k, file=fname, expected=want, found=type(v).__name__)
+            del out[k]
+    return out
+
+
 def run_app(r, app, platform_opt):
     platform, info_path, exe_dir, res_dir, contents = bundle_parts(app)
     if platform_opt != "auto":
         platform = platform_opt
     r.add("INFO", "platform", kind=".app bundle", platform=platform)
+    if not os.path.isfile(info_path):
+        r.add("FAIL", "info_missing", file=os.path.basename(app))
+        return platform
     try:
         info = load_plist(info_path)
+        if not isinstance(info, dict):
+            raise ValueError("not a dictionary")
     except Exception:
         r.add("FAIL", "parse_error", file=rel(info_path, app))
         return platform
+    info = sanitize_info(r, info, rel(info_path, app))
     check_info_plist(r, info, platform, built=True)
     exe_name = info.get("CFBundleExecutable", "")
     exe = os.path.join(exe_dir, exe_name)
     mo = parse_macho(exe) if exe_name and os.path.isfile(exe) else None
+    if exe_name and not os.path.isfile(exe):
+        r.add("FAIL", "exe_missing", name=exe_name)
+    elif exe_name and not mo:
+        r.add("FAIL", "exe_bad", name=exe_name)
     if mo:
         archs = sorted(set(mo["archs"]))
         if platform == "macos":
             if "arm64" not in archs:
                 lvl, adv, adv_zh = "WARN", "No arm64 slice: runs under Rosetta on Apple silicon. Build Universal (arm64 + x86_64).", "缺少 arm64：在 Apple 芯片上要走 Rosetta。建议构建通用二进制（arm64 + x86_64）。"
             elif "x86_64" not in archs:
-                lvl, adv, adv_zh = "INFO", "arm64 only: Intel Macs cannot run it. Fine if intended; how the store presents it needs verification.", "只有 arm64：Intel Mac 无法运行。有意为之可以；商店如何展示需核实。"
+                lvl, adv, adv_zh = "INFO", "arm64 only: Intel Macs cannot run it. Fine if intended; otherwise build Universal.", "只有 arm64：Intel Mac 无法运行。有意为之可以；否则请构建通用二进制。"
             else:
                 lvl, adv, adv_zh = "PASS", "Universal binary.", "通用二进制。"
         elif "arm64" in archs:
@@ -1074,7 +1127,19 @@ def lint_metadata(r, path):
     except Exception:
         r.add("FAIL", "parse_error", file=path)
         return
+    if not isinstance(meta, dict):
+        r.add("FAIL", "meta_structure")
+        return
     locales = meta.get("locales") or {}
+    if not isinstance(locales, dict):
+        r.add("FAIL", "meta_structure")
+        locales = {}
+    locales = {k: v for k, v in locales.items() if isinstance(v, dict)}
+    bad = [k for k, v in list(meta.items()) + [kv for d in locales.values() for kv in d.items()] if not isinstance(v, (str, bool, dict))]
+    if bad:
+        r.add("FAIL", "meta_structure")
+    meta = {k: v for k, v in meta.items() if isinstance(v, (str, bool, dict))}
+    locales = {loc: {k: v for k, v in d.items() if isinstance(v, str)} for loc, d in locales.items()}
     for field in ("privacyPolicyUrl", "supportUrl", "marketingUrl"):
         v = meta.get(field) or next((d.get(field) for d in locales.values() if d.get(field)), None)
         if field != "marketingUrl" and not v:
@@ -1172,8 +1237,8 @@ def render(r, fmt, target, platform):
         return json.dumps({"tool": "preflight.py", "version": VERSION, "target": target, "platform": platform, "summary": c, "findings": items}, ensure_ascii=False, indent=2)
     if fmt == "md":
         lines = ["# " + ("App Store 上架预检报告" if zh else "App Store preflight report"), "",
-                 "- Target: " + BT + target + BT, "- Platform: " + platform, "- " + summary, "",
-                 "| | Level | Finding | Fix | Source |", "|---|---|---|---|---|"]
+                 ("- 检查对象：" if zh else "- Target: ") + BT + target + BT, ("- 平台：" if zh else "- Platform: ") + platform, "- " + summary, "",
+                 ("| | 级别 | 问题 | 怎么改 | 依据 |" if zh else "| | Level | Finding | Fix | Source |"), "|---|---|---|---|---|"]
         for i in items:
             src = "[%s](%s)" % (i["rule"] or "Apple", i["ref"]) if i["ref"] else (i["rule"] or "")
             t = i["title"] + ((" *(启发式)*" if zh else " *(heuristic)*") if i["heuristic"] else "")
@@ -1194,20 +1259,52 @@ def render(r, fmt, target, platform):
         if i["ref"] and i["level"] in ("FAIL", "WARN"):
             lines.append("         ↗ " + i["ref"])
     lines += ["", ("结果：" if zh else "Result: ") + summary,
-              "通过检查不代表一定过审，App Review 还会人工判断。" if zh else "Passing does not guarantee approval; App Review also judges what no script can see."]
+              "通过检查不代表一定过审，App Review 还会人工判断。" if zh else "Passing does not guarantee approval; App Review also judges what no script can see.",
+              "看懂某一条：python3 explain.py --rule <条款号，如 2.4.5>" if zh else "Understand a finding: python3 explain.py --rule <guideline, e.g. 2.4.5>"]
     return "\n".join(lines)
 
 
+EPILOG = """examples:
+  python3 preflight.py ~/Library/Developer/Xcode/Archives/2026-12-11/MyApp.xcarchive
+  python3 preflight.py MyApp.app --lang zh
+  python3 preflight.py path/to/MyAppProject              # Xcode project folder
+  python3 preflight.py --metadata metadata.json --screenshots shots/
+  python3 preflight.py MyApp.xcarchive --format json > report.json
+
+exit codes:
+  0  no FAIL found
+  1  at least one FAIL (with --strict: or a WARN)
+  2  bad input or usage (path missing, not an .ipa/zip, no arguments)
+  3  part of the check crashed; the report is incomplete (please report it)
+
+understand a finding:  python3 explain.py --rule 2.4.5
+"""
+
+
+def rule_index():
+    """preflight code -> [rule ids] from data/rules.json (optional)."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "rules.json"), "r", encoding="utf-8") as f:
+            rules = json.load(f)["rules"]
+    except Exception:
+        return {}
+    idx = {}
+    for r in rules:
+        for c in r.get("preflight", []):
+            idx.setdefault(c, []).append(r["id"])
+    return idx
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="preflight.py", description="App Store pre-submission checker (macOS first, iOS too). Zero dependencies.")
+    ap = argparse.ArgumentParser(prog="preflight.py", description="App Store pre-submission checker (macOS first, iOS too). Zero dependencies. 上架前自检（macOS 优先，也支持 iOS），无需安装任何依赖。", epilog=EPILOG, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("path", nargs="?", help=".app / .xcarchive / .ipa / project folder / Info.plist / .entitlements / PrivacyInfo.xcprivacy")
-    ap.add_argument("--platform", choices=["auto", "macos", "ios"], default="auto")
-    ap.add_argument("--metadata")
-    ap.add_argument("--screenshots")
-    ap.add_argument("--lang", choices=["en", "zh"])
-    ap.add_argument("--format", choices=["text", "md", "json"], default="text")
-    ap.add_argument("--strict", action="store_true")
-    ap.add_argument("--no-source", action="store_true")
+    ap.add_argument("--platform", choices=["auto", "macos", "ios"], default="auto", help="force the platform (default: detect)")
+    ap.add_argument("--metadata", help="App Store text as JSON (see templates/metadata.example.json)")
+    ap.add_argument("--screenshots", help="folder of screenshots to check")
+    ap.add_argument("--lang", choices=["en", "zh"], help="report language (default: from $LANG)")
+    ap.add_argument("--format", choices=["text", "md", "json"], default="text", help="text (terminal), md (paste into an issue/PR), json (tools/CI)")
+    ap.add_argument("--strict", action="store_true", help="also exit 1 on warnings (for CI)")
+    ap.add_argument("--no-source", action="store_true", help="skip source-code heuristics in project mode")
     ap.add_argument("--version", action="version", version=VERSION)
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
@@ -1223,44 +1320,69 @@ def main(argv=None):
     platform = a.platform if a.platform != "auto" else "macos"
     target = a.path or a.metadata or a.screenshots
     tmp = None
+    crashed = False
+
+    def guard(what, fn, *args):
+        nonlocal crashed
+        try:
+            return fn(*args)
+        except Exception as e:  # never crash: record and continue
+            crashed = True
+            r.add("WARN", "internal_error", what=what, err="%s: %s" % (type(e).__name__, str(e)[:200]))
+            return None
     try:
         if a.path:
             p = os.path.abspath(a.path.rstrip("/\\"))
             if not os.path.exists(p):
-                print("No such path: " + p, file=sys.stderr)
+                print(("路径不存在：%s" if lang == "zh" else "No such path: %s") % p, file=sys.stderr)
                 return 2
             if p.endswith(".ipa") and os.path.isfile(p):
                 tmp = tempfile.mkdtemp(prefix="preflight-")
-                with zipfile.ZipFile(p) as z:
-                    z.extractall(tmp)
+                try:
+                    with zipfile.ZipFile(p) as z:
+                        z.extractall(tmp)
+                except (zipfile.BadZipFile, OSError, RuntimeError) as e:
+                    print(("这不是有效的 .ipa（zip）文件：%s（%s）" if lang == "zh" else "Not a valid .ipa (zip) file: %s (%s)") % (p, e), file=sys.stderr)
+                    return 2
                 pay = os.path.join(tmp, "Payload")
                 apps = [os.path.join(pay, x) for x in sorted(os.listdir(pay)) if x.endswith(".app")] if os.path.isdir(pay) else []
                 if apps:
-                    platform = run_app(r, apps[0], "ios" if a.platform == "auto" else a.platform)
+                    platform = guard("app", run_app, r, apps[0], "ios" if a.platform == "auto" else a.platform) or "ios"
                 else:
                     r.add("FAIL", "nothing", path=p)
             elif p.endswith(".xcarchive") and os.path.isdir(p):
                 ad = os.path.join(p, "Products", "Applications")
                 apps = [os.path.join(ad, x) for x in sorted(os.listdir(ad)) if x.endswith(".app")] if os.path.isdir(ad) else []
                 if apps:
-                    platform = run_app(r, apps[0], a.platform)
+                    platform = guard("archive", run_app, r, apps[0], a.platform) or platform
                 else:
                     r.add("FAIL", "nothing", path=p)
             elif p.endswith(".app") and os.path.isdir(p):
-                platform = run_app(r, p, a.platform)
+                platform = guard("app", run_app, r, p, a.platform) or platform
             elif os.path.isfile(p):
-                platform = run_single_file(r, p, a.platform)
+                platform = guard("file", run_single_file, r, p, a.platform) or platform
             elif os.path.isdir(p):
-                platform = run_project(r, p, a.platform, not a.no_source)
+                platform = guard("project", run_project, r, p, a.platform, not a.no_source) or platform
         if a.metadata:
-            lint_metadata(r, a.metadata)
+            if not os.path.isfile(a.metadata):
+                print(("找不到元数据文件：%s" if lang == "zh" else "Metadata file not found: %s") % a.metadata, file=sys.stderr)
+                return 2
+            guard("metadata", lint_metadata, r, a.metadata)
         if a.screenshots:
-            lint_screenshots(r, a.screenshots, platform)
+            if not os.path.isdir(a.screenshots):
+                print(("找不到截图文件夹：%s" if lang == "zh" else "Screenshot folder not found: %s") % a.screenshots, file=sys.stderr)
+                return 2
+            guard("screenshots", lint_screenshots, r, a.screenshots, platform)
     finally:
         if tmp:
             shutil.rmtree(tmp, ignore_errors=True)
+    idx = rule_index()
+    for it in r.items:
+        it["rules"] = idx.get(it["id"], [])
     print(render(r, a.format, target, platform))
     c = r.counts()
+    if crashed:
+        return 3
     return 1 if c["FAIL"] or (a.strict and c["WARN"]) else 0
 
 

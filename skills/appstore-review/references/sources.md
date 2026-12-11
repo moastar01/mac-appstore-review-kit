@@ -57,9 +57,27 @@ When a statement here and an Apple page disagree, Apple wins. Please open an iss
 | Describing use of required reason API | https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api |
 | NSPrivacyAccessedAPIType (categories, APIs, reason codes) | https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype |
 
+## Added in 0.2.0
+| Topic | Link |
+|---|---|
+| App Sandbox information (temporary exceptions) | https://developer.apple.com/help/app-store-connect/reference/app-uploads/app-sandbox-information |
+| Program enrollment (individual vs organization) | https://developer.apple.com/help/account/membership/program-enrollment/ |
+| App transfer overview | https://developer.apple.com/help/app-store-connect/transfer-an-app/overview-of-app-transfer |
+| Supporting IPv6-only networks | https://developer.apple.com/support/ipv6/ |
+| Reopening windows (applicationShouldHandleReopen) | https://developer.apple.com/documentation/appkit/nsapplicationdelegate/applicationshouldhandlereopen(_:hasvisiblewindows:) |
+| Account deletion | https://developer.apple.com/support/offering-account-deletion-in-your-app/ |
+| Human Interface Guidelines: Privacy | https://developer.apple.com/design/human-interface-guidelines/privacy |
+
+The full per-rule links are in ../data/rules.json.
+
 ## Not verified in this release (needs verification / 需核实)
 - Whether App Store Connect enforces required-reason declarations for **macOS** apps (Apple's article lists iOS, iPadOS, tvOS, visionOS and watchOS).
 - Exact upload-validation error codes (ITMS-xxxxx). This kit deliberately does not list them.
 - China mainland encryption/export rules beyond what App Store Connect asks.
-- Whether App Review accepts specific temporary-exception or com.apple.security.files.all uses.
-- How the Mac App Store presents arm64-only builds to Intel Macs.
+- Whether App Review accepts a specific temporary-exception or com.apple.security.files.all use (Apple documents what to submit, not what gets approved).
+
+## Verified in 0.2.0 (previously "needs verification")
+- Temporary exception entitlements: App Store Connect asks for "App Sandbox information" per exception (entitlement key + usage information: how to assess it, why it's needed, what it enables, array values, Feedback Assistant bug ID when it works around a missing sandbox feature). https://developer.apple.com/help/app-store-connect/reference/app-uploads/app-sandbox-information
+- Enrollment: individuals and sole proprietors / single-person businesses enroll as individuals and their legal name is shown as the seller; organizations must be legal entities with a D-U-N-S number; DBAs and trade names are not accepted. https://developer.apple.com/help/account/membership/program-enrollment/ (中文 https://developer.apple.com/cn/help/account/membership/program-enrollment/)
+- com.apple.security.files.bookmarks.app-scope: listed in Apple's archived Entitlement Key Reference; the current documentation has no page for it. https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/EnablingAppSandbox.html
+- IPv6-only networks: https://developer.apple.com/support/ipv6/

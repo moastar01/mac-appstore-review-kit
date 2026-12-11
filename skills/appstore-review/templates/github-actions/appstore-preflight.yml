@@ -1,0 +1,55 @@
+# App Store preflight on every push / pull request.
+#
+# Easiest setup: from a clone of appstore-review-skill run
+#     ./install.sh ci /path/to/your-app-repo
+# It copies the checker into .appstore-review/ and this file into .github/workflows/.
+# Commit both. No secrets, certificates or Apple accounts are needed.
+#
+# What it checks: your Xcode project (Info.plist keys, entitlements, privacy manifest,
+# source-code risks) and, if the files exist, App Store text and screenshots.
+# What it cannot check on CI: the signed archive (that needs your certificates).
+# Run "python3 .appstore-review/scripts/preflight.py MyApp.xcarchive" on your Mac before uploading.
+name: appstore-preflight
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Change these if your files live elsewhere. Missing files are skipped.
+  PROJECT_DIR: "."
+  METADATA_FILE: "appstore/metadata.json"
+  SCREENSHOTS_DIR: "appstore/screenshots"
+  REPORT_LANG: "zh"          # zh or en
+  STRICT: "false"            # "true" = warnings also fail the build
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run App Store preflight
+        shell: bash
+        run: |
+          args=("$PROJECT_DIR" --format md --lang "$REPORT_LANG")
+          if [ -f "$METADATA_FILE" ]; then args+=(--metadata "$METADATA_FILE"); fi
+          if [ -d "$SCREENSHOTS_DIR" ]; then args+=(--screenshots "$SCREENSHOTS_DIR"); fi
+          if [ "$STRICT" = "true" ]; then args+=(--strict); fi
+          set +e
+          python3 .appstore-review/scripts/preflight.py "${args[@]}" > preflight-report.md
+          code=$?
+          set -e
+          cat preflight-report.md >> "$GITHUB_STEP_SUMMARY"
+          cat preflight-report.md
+          # 0 = no FAIL, 1 = FAIL found, 2 = bad input, 3 = checker problem
+          exit $code
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appstore-preflight-report
+          path: preflight-report.md

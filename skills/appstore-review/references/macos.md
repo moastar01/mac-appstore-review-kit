@@ -44,7 +44,7 @@ Entitlement reference pages: https://developer.apple.com/documentation/bundleres
 
 ### What draws questions
 - **Unused entitlements.** Reviewers can ask what each entitlement is for. Remove anything the shipping build doesn't use, and explain non-obvious ones (network.server, apple-events, files.all, temporary exceptions) in Review Notes: which feature, how to trigger it.
-- **Temporary exceptions** (com.apple.security.temporary-exception.*). These punch holes in the sandbox. Prefer user-selected access + bookmarks. Whether a particular exception is accepted needs verification; assume you will be asked.
+- **Temporary exceptions** (com.apple.security.temporary-exception.*). These punch holes in the sandbox. Prefer user-selected access + bookmarks. If you keep one, App Store Connect asks for **App Sandbox information** for each exception: the entitlement key and usage information (how to assess it, why the app needs it, what it enables, each array value, and a Feedback Assistant bug ID if it works around a missing sandbox feature) - https://developer.apple.com/help/app-store-connect/reference/app-uploads/app-sandbox-information. Whether a given exception is approved is App Review's call.
 - **com.apple.security.files.all.** Apple documents it as access to all files. Expect scrutiny; justify with the core feature or drop it.
 - **Hardened Runtime exceptions** (com.apple.security.cs.*). Hardened Runtime "isn't necessary for App Store apps but is best practice" (Apple, helper-tool article). If you enable it, keep exceptions minimal.
 
@@ -81,7 +81,7 @@ enum FolderAccess {
 }
 ```
 
-Apple notes you only need security-scoped bookmarks when access must survive the app quitting and relaunching. Older guides also required a com.apple.security.files.bookmarks.app-scope entitlement; the current article does not mention it (needs verification - keeping it is harmless if Xcode adds it).
+Apple notes you only need security-scoped bookmarks when access must survive the app quitting and relaunching. Older guides also required a com.apple.security.files.bookmarks.app-scope entitlement; it is still listed in Apple's [archived Entitlement Key Reference](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/EnablingAppSandbox.html) but the current documentation has no page for it. Keeping it is harmless if Xcode adds it.
 
 ### Containers changed in macOS 14
 Since macOS 14 the system associates the container with your code signature and asks the user before another app enters it (same article). If you change signing identity or team, test the upgrade path from your previous version.

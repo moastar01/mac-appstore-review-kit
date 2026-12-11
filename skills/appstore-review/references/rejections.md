@@ -2,6 +2,8 @@
 
 How to read a rejection, what each common guideline usually means for a Mac or iOS indie app, how to fix it, and which reply template to use. Guideline text: https://developer.apple.com/app-store/review/guidelines/ (numbers below are anchors, e.g. #2.4.5).
 
+**Fast path:** save Apple's message to a file and run `python3 scripts/explain.py rejection.txt --lang zh`. It identifies the guideline(s), says whether you need a new build, and drafts the reply in English and Chinese. The table below is the human-readable summary; the full 181-rule library is `data/rules.json`.
+
 **Decision rule**
 - Reviewer is right -> fix, reply briefly with what changed, resubmit (template R1).
 - Reviewer misunderstood -> clarify with steps, screenshots or a video, ask them to re-check (template R2).
