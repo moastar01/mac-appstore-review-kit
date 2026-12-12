@@ -358,6 +358,10 @@ cases/                匿名真实案例（欢迎投稿）
 docs/comparison.md    竞品对比与来源
 ```
 
+## 也要在 App Store 之外发布？
+
+**Developer ID** 分发（官网下载、Homebrew、Sparkle 自动更新）请用姊妹项目 **[Mac Release Kit](https://github.com/moastar01/mac-release-kit)**：离线检查 codesign、Hardened Runtime、notarytool 公证、stapler 装订、Gatekeeper、DMG/zip、Sparkle appcast EdDSA 签名和 Homebrew cask，并用中英文解读公证报错。本工具专注于 App Store 提交和审核。
+
 ## 参与贡献
 
 改规则要附 Apple 链接。真实被拒经历欢迎放到 [cases/](cases/README.md)。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。

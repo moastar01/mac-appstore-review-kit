@@ -358,6 +358,10 @@ cases/                anonymized real-world cases (contributions welcome)
 docs/comparison.md    competitor notes with sources
 ```
 
+## Shipping outside the App Store too?
+
+For **Developer ID** builds (your website, Homebrew, Sparkle updates) use the sister project **[Mac Release Kit](https://github.com/moastar01/mac-release-kit)**: an offline checker and skill for codesign, Hardened Runtime, notarytool, stapler, Gatekeeper, DMG/zip, Sparkle appcast EdDSA and Homebrew casks, with an explainer for notarization errors. This kit stays focused on App Store submissions and App Review.
+
 ## Contributing
 
 Rule changes need an Apple link. Real rejection stories go in [cases/](cases/README.md). See [CONTRIBUTING.md](CONTRIBUTING.md).

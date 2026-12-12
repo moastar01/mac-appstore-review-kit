@@ -358,6 +358,10 @@ cases/                anonymized real-world cases (contributions welcome)
 docs/comparison.md    competitor notes with sources
 ```
 
+## ¿También distribuyes fuera de la App Store?
+
+Para compilaciones con **Developer ID** (tu web, Homebrew, actualizaciones con Sparkle) usa el proyecto hermano **[Mac Release Kit](https://github.com/moastar01/mac-release-kit)**: verificador sin conexión y skill para codesign, Hardened Runtime, notarytool, stapler, Gatekeeper, DMG/zip, appcast de Sparkle con EdDSA y casks de Homebrew, con explicación de errores de notarización. Este kit se centra en los envíos a la App Store y App Review.
+
 ## Contribuir
 
 Los cambios en las reglas necesitan un enlace de Apple. Las historias reales de rechazos van en [cases/](cases/README.md). Consulta [CONTRIBUTING.md](CONTRIBUTING.md).

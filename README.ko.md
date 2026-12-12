@@ -358,6 +358,10 @@ cases/                anonymized real-world cases (contributions welcome)
 docs/comparison.md    competitor notes with sources
 ```
 
+## App Store 밖에서도 배포하나요?
+
+**Developer ID** 배포(웹사이트, Homebrew, Sparkle 업데이트)에는 자매 프로젝트 **[Mac Release Kit](https://github.com/moastar01/mac-release-kit)**을 사용하세요. codesign, Hardened Runtime, notarytool, stapler, Gatekeeper, DMG/zip, Sparkle appcast EdDSA, Homebrew cask를 오프라인으로 검사하고 공증 오류를 설명합니다. 이 키트는 App Store 제출과 심사에 집중합니다.
+
 ## 기여하기
 
 규칙을 변경할 때는 Apple 링크가 필요합니다. 실제 리젝 경험은 [cases/](cases/README.md)에 올려 주세요. [CONTRIBUTING.md](CONTRIBUTING.md)도 참고하세요.

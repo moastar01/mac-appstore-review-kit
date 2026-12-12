@@ -33,6 +33,10 @@ Sources: Apple's [Notarizing macOS software before distribution](https://develop
 
 Use a separate target or build configuration for each channel, with its own entitlements, Info.plist and compile flags (for example an APP_STORE flag). The App Store build has no updater, no license-key UI, no privileged helper and the sandbox on. Run the checker on **both** archives.
 
+## Releasing the Developer ID build
+
+For the Developer ID side (signing inside-out, notarytool, stapling, DMG, Sparkle appcast and Homebrew cask), use the sister project [Mac Release Kit](https://github.com/moastar01/mac-release-kit). Its offline checker verifies the signature, Hardened Runtime, timestamp and stapled ticket of the .app, .dmg or .zip you ship, and its explainer turns notarytool and Gatekeeper errors into fix commands. Guides: [notarytool errors](https://moastar01.github.io/mac-release-kit/notarytool-errors/), ["app is damaged"](https://moastar01.github.io/mac-release-kit/app-is-damaged-and-cant-be-opened/).
+
 ## Check it automatically
 
 ```bash
