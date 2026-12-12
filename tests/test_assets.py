@@ -9,6 +9,21 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+def fixture_env():
+    """Environment for running preflight on the synthetic fixtures.
+
+    The fixtures carry structurally valid but fake code signatures, so on macOS
+    `codesign --verify` would reject them and add a codesign_fail FAIL that the
+    fixtures were never meant to exercise. Hiding codesign from PATH makes
+    preflight report codesign_skip, the same as on Linux/Windows.
+    """
+    env = dict(os.environ)
+    exe = "codesign.exe" if os.name == "nt" else "codesign"
+    env["PATH"] = os.pathsep.join(
+        p for p in env.get("PATH", "").split(os.pathsep)
+        if p and not os.path.isfile(os.path.join(p, exe)))
+    return env
+
 ROOT = os.path.dirname(HERE)
 PREFLIGHT = os.path.join(ROOT, "skills", "appstore-review", "scripts", "preflight.py")
 ASSETS = os.path.join(ROOT, "assets")
@@ -19,10 +34,11 @@ class TopOption(unittest.TestCase):
     def setUpClass(cls):
         cls.fx = tempfile.mkdtemp(prefix="preflight-top-")
         subprocess.run([sys.executable, os.path.join(HERE, "make_fixtures.py"), cls.fx], check=True, stdout=subprocess.DEVNULL)
+
         cls.app = os.path.join(cls.fx, "BadMac.app")
 
     def run_pf(self, *args):
-        p = subprocess.run([sys.executable, PREFLIGHT, self.app, "--lang", "en", *args], capture_output=True, text=True)
+        p = subprocess.run([sys.executable, PREFLIGHT, self.app, "--lang", "en", *args], capture_output=True, text=True, env=fixture_env())
         return p.returncode, p.stdout
 
     def test_top_shows_n_findings_but_counts_everything(self):

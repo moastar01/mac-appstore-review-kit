@@ -23,6 +23,22 @@ import sys
 import tempfile
 import zipfile
 
+
+def fixture_env():
+    """Environment for running preflight on the synthetic fixtures.
+
+    The fixtures carry structurally valid but fake code signatures, so on macOS
+    `codesign --verify` would reject them and add a codesign_fail FAIL that the
+    fixtures were never meant to exercise. Hiding codesign from PATH makes
+    preflight report codesign_skip, the same as on Linux/Windows.
+    """
+    env = dict(os.environ)
+    exe = "codesign.exe" if os.name == "nt" else "codesign"
+    env["PATH"] = os.pathsep.join(
+        p for p in env.get("PATH", "").split(os.pathsep)
+        if p and not os.path.isfile(os.path.join(p, exe)))
+    return env
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SCRIPTS = os.path.join(ROOT, "skills", "appstore-review", "scripts")
@@ -48,7 +64,7 @@ def fixtures():
 def run_preflight(args):
     fx = fixtures()
     full = [a if a.startswith("--") else os.path.join(fx, a) for a in args]
-    p = subprocess.run([sys.executable, PREFLIGHT, *full, "--format", "json", "--lang", "en"], capture_output=True, text=True)
+    p = subprocess.run([sys.executable, PREFLIGHT, *full, "--format", "json", "--lang", "en"], capture_output=True, text=True, env=fixture_env())
     return p.returncode, json.loads(p.stdout)
 
 

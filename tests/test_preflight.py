@@ -14,8 +14,24 @@ FIX = tempfile.mkdtemp(prefix="preflight-fixtures-")
 subprocess.run([sys.executable, os.path.join(HERE, "make_fixtures.py"), FIX], check=True, stdout=subprocess.DEVNULL)
 
 
+def fixture_env():
+    """Environment for running preflight on the synthetic fixtures.
+
+    The fixtures carry structurally valid but fake code signatures, so on macOS
+    `codesign --verify` would reject them and add a codesign_fail FAIL that the
+    fixtures were never meant to exercise. Hiding codesign from PATH makes
+    preflight report codesign_skip, the same as on Linux/Windows.
+    """
+    env = dict(os.environ)
+    exe = "codesign.exe" if os.name == "nt" else "codesign"
+    env["PATH"] = os.pathsep.join(
+        p for p in env.get("PATH", "").split(os.pathsep)
+        if p and not os.path.isfile(os.path.join(p, exe)))
+    return env
+
+
 def run(*args):
-    p = subprocess.run([sys.executable, PREFLIGHT, *args, "--format", "json", "--lang", "en"], capture_output=True, text=True)
+    p = subprocess.run([sys.executable, PREFLIGHT, *args, "--format", "json", "--lang", "en"], capture_output=True, text=True, env=fixture_env())
     data = json.loads(p.stdout)
     return p.returncode, data
 
@@ -136,7 +152,7 @@ class SingleFiles(unittest.TestCase):
         self.assertIn("parse_error", ids(d, "FAIL"))
 
     def test_chinese_output(self):
-        p = subprocess.run([sys.executable, PREFLIGHT, os.path.join(FIX, "BadMac.app"), "--lang", "zh", "--format", "md"], capture_output=True, text=True)
+        p = subprocess.run([sys.executable, PREFLIGHT, os.path.join(FIX, "BadMac.app"), "--lang", "zh", "--format", "md"], capture_output=True, text=True, env=fixture_env())
         self.assertIn("未开启 App Sandbox", p.stdout)
         self.assertIn("| ✗ | FAIL |", p.stdout)
 
