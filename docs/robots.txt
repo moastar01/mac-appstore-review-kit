@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moastar01.github.io/mac-appstore-review-kit/sitemap.xml

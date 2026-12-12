@@ -1,0 +1,24 @@
+title: App Store Review Kit
+tagline: App Store rejection checker and skill for Claude Code, Codex and Cursor
+description: Open-source App Store review and rejection-avoidance skill for Claude Code, Codex and Cursor. macOS first, iOS too. Preflight checker, rejection-letter explainer, 181 rules.
+url: https://moastar01.github.io
+baseurl: /mac-appstore-review-kit
+lang: en
+theme: minima
+author: moastar
+image: /assets/social-preview.png
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collection: false
+header_pages:
+  - guideline-2-1.md
+  - privacy-manifest-itms-91053.md
+  - mac-sandbox-hardened-runtime.md
+  - faq.md
+  - zh.md
+exclude:
+  - README.md

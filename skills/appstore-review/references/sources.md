@@ -72,7 +72,7 @@ The full per-rule links are in ../data/rules.json.
 
 ## Not verified in this release (needs verification / 需核实)
 - Whether App Store Connect enforces required-reason declarations for **macOS** apps (Apple's article lists iOS, iPadOS, tvOS, visionOS and watchOS).
-- Exact upload-validation error codes (ITMS-xxxxx). This kit deliberately does not list them.
+- Complete list of upload-validation error codes (ITMS-xxxxx). The kit does not maintain one. The docs site names only four well-known privacy ones (ITMS-91053 Missing API declaration, ITMS-91061 Missing privacy manifest, ITMS-91056 Invalid privacy manifest, ITMS-90683 Missing purpose string), as they appear in App Store Connect messages; Apple's pages on required-reason APIs and privacy manifests are the authority for what they require.
 - China mainland encryption/export rules beyond what App Store Connect asks.
 - Whether App Review accepts a specific temporary-exception or com.apple.security.files.all use (Apple documents what to submit, not what gets approved).
 

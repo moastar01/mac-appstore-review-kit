@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-12-12 (documentation and search visibility)
+- **README rewrite** in all six languages (English, 简体中文, 繁體中文, 日本語, 한국어, Español): keyword-rich title and intro, badges (CI, license, release, languages), who it is for, features, 30-second quick start, fresh real output of `preflight.py` and `explain.py` (including an ITMS-91053 sample), a table of 21 common rejections and upload errors taken from `data/rules.json`, expanded FAQ, roadmap and a short call to action. The language switcher is now real HTML links; before, GitHub showed it as plain text.
+- **GitHub Pages site** in `docs/` (Jekyll, `jekyll-seo-tag`, `jekyll-sitemap`): guides for Guideline 2.1, 4.2, 4.3 and 5.1.1, privacy manifest and ITMS-91053, Mac sandbox and Hardened Runtime, notarization and Developer ID, replying to App Review, a submission checklist, the FAQ (with FAQPage structured data), the comparison page and a short Chinese page. `robots.txt` and a sitemap are included.
+- `references/sources.md`: ITMS note updated (the docs name four well-known privacy upload codes).
+- The maintainer-only note about uploading the social preview image was removed from the README.
+
 ## 0.3.0 — 2026-12-12
 - **Repository address**: all install commands and the README animations now point to `moastar01/mac-appstore-review-kit` (no placeholders left). The animations were re-recorded; the terminal font is slightly smaller so the longer install line fits on one line.
 - **README translations**: 日本語 (`README.ja.md`), 한국어 (`README.ko.md`), 繁體中文 (`README.zh-TW.md`) and Español (`README.es.md`). Every README starts with the same language switcher: English | 简体中文 | 繁體中文 | 日本語 | 한국어 | Español.

@@ -1,3 +1,10 @@
+---
+layout: page
+title: "How App Store Review Kit compares with similar App Store review skills"
+description: "Comparison of App Store review and rejection-checker skills for Claude Code, Codex and Cursor: app-store-compliance, greenlight, app-store-preflight-skills and others. Checked 2026-12-11."
+permalink: /comparison/
+---
+
 # How this kit compares
 
 Checked on **2026-12-11** by reading each repository's README and file tree on GitHub. Star counts are approximate at that date. Projects change; if something here is out of date, please open an issue. "—" means we did not find it in the README or file tree; "?" means we did not check.
