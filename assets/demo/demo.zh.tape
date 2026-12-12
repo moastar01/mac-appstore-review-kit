@@ -2,7 +2,7 @@
 # Everything on screen is the real output of the scripts in this repo, run on synthetic samples.
 Set Shell "bash"
 Set FontFamily "Fira Code, Noto Sans Mono CJK SC"
-Set FontSize 18
+Set FontSize 16
 Set LineHeight 1.25
 Set Width 1200
 Set Height 800
@@ -49,5 +49,5 @@ Show
 Type@8ms '# 一行安装，然后对你的 AI 说：「提审前帮我检查一下」'
 Enter
 Sleep 250ms
-Type@8ms "git clone https://github.com/OWNER/appstore-review-skill && appstore-review-skill/install.sh all"
+Type@8ms "git clone https://github.com/moastar01/mac-appstore-review-kit && mac-appstore-review-kit/install.sh all"
 Sleep 2.6s

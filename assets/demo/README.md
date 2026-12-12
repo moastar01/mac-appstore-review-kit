@@ -13,4 +13,4 @@ assets/demo/record.sh          # writes assets/demo.gif, demo.mp4, demo.zh-CN.gi
 python3 assets/demo/make_social_preview.py   # needs Pillow; writes assets/social-preview.png
 ```
 
-The install line on the last frame contains the placeholder `OWNER`. After the repository has its real address, change it in `demo.en.tape` and `demo.zh.tape` and run `record.sh` again.
+The install line on the last frame uses the repository address `moastar01/mac-appstore-review-kit` (set in `demo.en.tape` and `demo.zh.tape`). If the address ever changes, update it there and run `record.sh` again.

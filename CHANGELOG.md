@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-12
+- **Repository address**: all install commands and the README animations now point to `moastar01/mac-appstore-review-kit` (no placeholders left). The animations were re-recorded; the terminal font is slightly smaller so the longer install line fits on one line.
+- **README translations**: 日本語 (`README.ja.md`), 한국어 (`README.ko.md`), 繁體中文 (`README.zh-TW.md`) and Español (`README.es.md`). Every README starts with the same language switcher: English | 简体中文 | 繁體中文 | 日本語 | 한국어 | Español.
+- `tests/check_links.py` now also checks relative links and images in every Markdown file, offline (`--offline` skips the network part).
+
 ## 0.2.1 — 2026-12-11
 - **README animation** (English + Chinese GIF, MP4 fallback) in `assets/`, recorded from the real scripts with [vhs](https://github.com/charmbracelet/vhs); `assets/demo/record.sh` re-records both. GitHub cover image `assets/social-preview.png` (1280×640), drawn from `rules.json` by `assets/demo/make_social_preview.py`.
 - `preflight.py --top N`: show only the N worst findings; the summary and exit code still count everything.

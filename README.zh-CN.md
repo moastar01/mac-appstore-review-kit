@@ -1,3 +1,5 @@
+<p align="center">[English](README.md) | **简体中文** | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md)</p>
+
 # App Store 上架审核工具包（Mac 优先）
 
 <p align="center"><img src="assets/demo.zh-CN.gif" alt="终端录屏：preflight.py 把示例 Mac App 的问题用红色 FAIL 列出并给出修改建议；explain.py 读懂一封被拒信，指出对应条款、下一步该做什么，并写好回复草稿" width="900"></p>
@@ -5,7 +7,7 @@
 
 **这是什么：** 一个给 Claude Code、Codex、Cursor 用的 Skill，外加两个小脚本，在你提交之前，按 App Review 的标准把 Mac / iOS App 先查一遍。
 **能帮你什么：** 找出最容易被拒的问题（沙盒、权限、签名、隐私、商店文案），把看不懂的被拒邮件翻成大白话，再替你写好中英文回复。
-**一行安装：** `git clone https://github.com/OWNER/appstore-review-skill && appstore-review-skill/install.sh all`，然后对 AI 说一句「帮我检查这个 App 能不能过审」。
+**一行安装：** `git clone https://github.com/moastar01/mac-appstore-review-kit && mac-appstore-review-kit/install.sh all`，然后对 AI 说一句「帮我检查这个 App 能不能过审」。
 
 [English](README.md) · MIT 开源 · 作者 [moastar](https://moastar.com)（[@moastar01](https://x.com/moastar01)）· 规则对照 **2026-10-16** 版《App 审核指南》· 与 Apple 无关，不保证一定过审
 
@@ -31,8 +33,8 @@ flowchart LR
 ## 上手
 
 ```bash
-git clone https://github.com/OWNER/appstore-review-skill
-cd appstore-review-skill
+git clone https://github.com/moastar01/mac-appstore-review-kit
+cd mac-appstore-review-kit
 ./install.sh all          # 一次装好 Claude Code、Codex 和 ~/.agents
 # 只装一个：./install.sh claude | codex | agents | cursor <App 仓库路径> | ci <App 仓库路径>
 ```

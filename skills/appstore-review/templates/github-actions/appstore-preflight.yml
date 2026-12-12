@@ -1,6 +1,6 @@
 # App Store preflight on every push / pull request.
 #
-# Easiest setup: from a clone of appstore-review-skill run
+# Easiest setup: from a clone of mac-appstore-review-kit run
 #     ./install.sh ci /path/to/your-app-repo
 # It copies the checker into .appstore-review/ and this file into .github/workflows/.
 # Commit both. No secrets, certificates or Apple accounts are needed.

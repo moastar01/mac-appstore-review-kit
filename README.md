@@ -1,3 +1,5 @@
+<p align="center">**English** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md)</p>
+
 # App Store Review Kit (macOS first)
 
 <p align="center"><img src="assets/demo.gif" alt="Terminal recording: preflight.py flags a sample Mac app with red FAIL lines and fixes, then explain.py reads a rejection letter, names the guideline, says what to do next and drafts the reply" width="900"></p>
@@ -5,7 +7,7 @@
 
 **What it is:** a skill for Claude Code, Codex and Cursor, plus two small scripts, that checks your Mac or iOS app the way App Review will, before you submit.
 **What it does for you:** finds what gets apps rejected (sandbox, entitlements, signing, privacy, metadata), explains any rejection email in plain words, and writes the reply for you in English and Chinese.
-**Install in one line:** `git clone https://github.com/OWNER/appstore-review-skill && appstore-review-skill/install.sh all`, then tell your AI tool *"check my app before I submit it"*.
+**Install in one line:** `git clone https://github.com/moastar01/mac-appstore-review-kit && mac-appstore-review-kit/install.sh all`, then tell your AI tool *"check my app before I submit it"*.
 
 [简体中文](README.zh-CN.md) · MIT · by [moastar](https://moastar.com) ([@moastar01](https://x.com/moastar01)) · rules checked against the App Review Guidelines of **2026-10-16** · not affiliated with Apple, no approval guaranteed
 
@@ -31,8 +33,8 @@ Everything runs on your computer. Nothing is uploaded. No account, no API key, n
 ## Quick start
 
 ```bash
-git clone https://github.com/OWNER/appstore-review-skill
-cd appstore-review-skill
+git clone https://github.com/moastar01/mac-appstore-review-kit
+cd mac-appstore-review-kit
 ./install.sh all          # Claude Code + Codex + ~/.agents in one go
 # or: ./install.sh claude | codex | agents | cursor /path/to/app-repo | ci /path/to/app-repo
 ```

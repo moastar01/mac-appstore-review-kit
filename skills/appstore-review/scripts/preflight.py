@@ -174,7 +174,7 @@ API_USAGE = [
 
 MAC_SCREENSHOT_SIZES = {(1280, 800), (1440, 900), (2560, 1600), (2880, 1800)}
 EXCLUDE_DIRS = {".git", "Pods", "Carthage", "DerivedData", ".build", "build", "node_modules", "SourcePackages", "vendor", ".swiftpm", "fastlane",
-                ".appstore-review", ".claude", ".cursor", ".codex", ".agents", "appstore-review-skill"}
+                ".appstore-review", ".claude", ".cursor", ".codex", ".agents", "appstore-review-skill", "mac-appstore-review-kit"}
 EXCLUDE_SUFFIX = (".xcodeproj", ".xcworkspace", ".app", ".xcarchive", ".dSYM", ".framework")
 SOURCE_EXT = {".swift", ".m", ".mm", ".h", ".c", ".cpp"}
 
